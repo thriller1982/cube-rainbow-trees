@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use these results or this formalization, please cite this work."
+title: "Rainbow subdivided stars at a sharp average-degree threshold"
+type: software
+authors:
+  - name: "thriller1982"
+    orcid: "https://orcid.org/0009-0005-9968-512X"
+license: MIT
+keywords:
+  - rainbow trees
+  - hypercubes
+  - relative rainbow extremal numbers
+  - proper edge coloring
+  - Lean

@@ -1,0 +1,212 @@
+% 论文及文档：CC BY 4.0；配套代码：MIT License。
+% Copyright (c) 2026 thriller1982.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec,xeCJK}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=SimSun]{SimSun}
+\setCJKmonofont{SimSun}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={细分星的彩虹嵌入与严格平均度阈值},
+  pdfauthor={thriller1982},pdflang={zh-CN}}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\renewcommand{\proofname}{证明}
+\newcommand{\rex}{\operatorname{ex}^{*}}
+\newcommand{\N}{\mathbb N}
+\title{细分星的彩虹嵌入与严格平均度阈值}
+\author{thriller1982\\
+  \small ORCID \href{https://orcid.org/0009-0005-9968-512X}{0009-0005-9968-512X}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+设 \(T_{r,a}\) 由 \(r\) 条长二支路与 \(a\) 条长一支路在公共根处相接而成，其中 \(r\ge1,\ a\ge0\)。证明若非空有限简单图不含 \(K_3\) 和 \(K_{2,3}\) 子图，且平均度严格大于 \(2r+a-1\)，则任意正常边染色均含彩虹 \(T_{r,a}\)。证明从最大彩虹支路构形出发，计算候选边数，在等号情形换一条支路，再以全局放电完成。结论尤其涵盖没有直属叶且支路数任意大的细分星。对 \(n\ge1\)，\(n\) 维超立方体的相对彩虹极值为 \(\min\{n,2r+a-1\}2^{n-1}\)，已知的坐标匹配构造达到此值。平均度定理和超立方体极值均已在 Lean 中验证。
+\end{abstract}
+
+\section{定理与适用范围}
+
+本文中的图均为有限简单图。若相邻边的颜色互异，称该边染色为正常边染色。若一个子图的所有边色两两不同，称它为彩虹子图。本文的嵌入与禁形都指普通子图。树 \(T_{r,a}\) 的 \(r\) 条长二支路与 \(a\) 条长一支路只在根相交。长二支路的中间顶点称为支点，长一支路的末端称为直属叶。记 \(k=2r+a\)。
+
+\begin{theorem}\label{th:avg}
+设 \(r\ge1,\ a\ge0\) 为整数，\(G\) 是不含 \(K_3\) 和 \(K_{2,3}\) 子图的非空图。若
+\[
+  2|E(G)|>(2r+a-1)|V(G)|,
+\]
+则 \(G\) 的每种正常边染色都含彩虹 \(T_{r,a}\)。
+\end{theorem}
+
+对宿主图 \(H\)，定义 \(\rex(H,F)\) 为 \(H\) 的所有可正常边染色且避免彩虹 \(F\) 的子图中的最大边数。这里可以同时删顶点和删边。\(Q_n\) 的顶点是 \(\{0,1\}^n\) 中的位串，两顶点恰在一个坐标不同当且仅当它们相邻。
+
+\begin{theorem}\label{th:cube}
+设 \(r\ge1,\ a\ge0,\ k=2r+a\)。对 \(n\ge1\)，
+\[
+  \rex(Q_n,T_{r,a})=\min\{n,k-1\}2^{n-1}.
+\]
+上界对任意避免彩虹 \(T_{r,a}\) 的正常边染色子图成立，且有生成子图达到此值。\(n=0\) 时极值为零，由单点图达到。
+\end{theorem}
+
+Crawford、King 和 Spiro \cite[猜想~2]{CKS} 猜想，在 \(Q_n\) 中，每棵 \(k\) 边树的相对彩虹极值都与 \(k\) 边星相同。定理~\ref{th:cube} 给出 \(T_{r,a}\) 子族的等式。在 \(n\ge k\) 的区域，其上界由适用于更广宿主类的定理~\ref{th:avg} 推出。其中 \(a=0,\ r\ge3\) 给出了把 \(r\) 边星每条边各细分一次所得的无限树族。
+
+\paragraph{先行结果的覆盖。}
+当 \(r=1\) 时，\(T_{1,a}\) 是二边柄扫帚。Halfpap \cite[第~2~节]{Halfpap} 修正了 Johnston 和 Rombach \cite{JR} 的相关结果。Halfpap 的延伸论证已能推出这里的无三角宿主上界：在避免彩虹扫帚的无三角图中，度至少为 \(k\) 的顶点只能有度一邻点。否则可用一个邻点接出二边柄，并在根处补足直属叶。因此每个含高度顶点的连通分支都是星。当 \(k\ge3\) 时，星的平均度小于 \(2\le k-1\)，其余分支的最大度至多 \(k-1\)。\(k=2\) 则在度至少为二的顶点处已有正常的二边路径。
+
+\((r,a)=(2,0)\) 是四边路径，已由 \cite[定理~6(3)]{CKS} 在相同宿主类中覆盖。\cite[定理~6(4)，对 \(K_{2,s}\) 取 \(s=3\)]{CKS} 的多叶条件在本族为 \(a>3k/4\)，等价于 \(a>6r\)。当 \(r\ge2\) 时，各支点只接一个叶，只有根可能满足这个门槛。当 \(1\le n\le k-1\) 时，全立方体已经达到平凡的边数上界。
+
+\cite[定理~3(2)]{CKS} 的最小度结果适用于至少有 \((k-1)/2\) 个叶的树，涵盖本族。他们的定理~3(3) 还给出了偶腿蜘蛛的最小度界，涵盖 \(a=0\)。Crawford、Sankar、Schildkraut 和 Spiro \cite[定理~1.2]{CSSS} 给出立方体子图的最小度定理，从而解决其全文所述关于整个立方体的猜想~1.1。其猜想~4.3 则讨论规定平均度门槛下的路径。本文的结论针对 \(T_{r,a}\) 族。
+
+\section{最大二边支路构形}\label{sec:local}
+
+固定无 \(K_3\) 且无 \(K_{2,3}\) 图的一种正常边染色 \(c\)。两个不同顶点最多有两个共同邻点，因为三个共同邻点会和它们构成五个互异顶点上的 \(K_{2,3}\) 子图。无三角性还保证，对于任意二边路径 \(xuz\)，末端 \(z\) 在 \(N(x)\) 外。
+
+固定根 \(x\)。在所有只于 \(x\) 相交且全部边色互异的二边支路族中，取条数最大的一族。图有限，空族也可以参与选择，因此最大值存在。设支路数为 \(t\)，叶集为 \(Z\)，已用的 \(2t\) 种颜色组成集合 \(C\)，根的颜色集为 \(R=\{c(xu):u\in N(x)\}\)。记
+\[
+ U=\{u\in N(x):c(xu)\notin C\},\qquad
+ q=|U|=d(x)-|C\cap R|\ge d(x)-2t .
+\]
+每条旧支路的两种颜色组成一个色组，共 \(t\) 个色组，将 \(C\) 分割。候选边是满足 \(u\in U\)、\(z\notin Z\cup\{x\}\) 的边 \(uz\)。其叶点 \(z\) 在 \(N(x)\) 外，故不是支点。每个 \(z\in Z\) 与 \(x\) 已共享原来的支点，且该支点不在 \(U\)。所以每个旧叶最多接一条来自 \(U\) 的边。若候选边总数为 \(M\)，则
+\begin{equation}\label{eq:lower}
+  M\ge \sum_{u\in U}(d(u)-1)-t .
+\end{equation}
+
+\begin{lemma}\label{lem:local}
+对上述任意最大构形，有
+\[
+\begin{aligned}
+ q\ge3 &\quad\Longrightarrow\quad
+    \sum_{u\in U}(d(u)-1)\le tq+t,\\
+ q=2 &\quad\Longrightarrow\quad
+    \sum_{u\in U}d(u)\le 3t+3 .
+\end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+候选边的颜色必属于 \(C\)。否则，该边与对应的根边组成首尾颜色均未用的新支路。两条边同在 \(u\) 处相接，颜色由正常性互异，支路可以直接加入原构形。
+
+考察色组 \(\{\alpha,\beta\}\)。一条 \(\alpha\) 候选边和一条 \(\beta\) 候选边必共享支点或叶点。若两侧端点都不同，就可撤下本组的旧支路，加入这两条候选边对应的新支路。两条新根边的颜色原先未用，在根处彼此不同；两条新叶边沿用刚撤下的两种颜色。新支点互异且不在旧支点集中，新叶也避开旧叶集及 \(N(x)\)。这会得到更大的合法支路族。
+
+若色组只有一种颜色出现，由支点处的正常性，至多有 \(q\) 条候选边。若两色都出现，固定一条 \(\alpha\) 边，每个端点至多相接一条 \(\beta\) 边，故 \(\beta\) 至多两条。对调两色，\(\alpha\) 也至多两条。若有两条 \(\alpha\) 边 \(uz,vw\)，则正常性保证 \(u\ne v\)、\(z\ne w\)。每条 \(\beta\) 边都须与这两条 \(\alpha\) 边相交，只能取交叉边 \(uw\) 或 \(vz\)。若两条交叉边都出现，\(u,v\) 就有三个共同邻点 \(x,z,w\)，矛盾。因此两色都出现的色组至多有三条候选边。
+
+当 \(q\ge3\) 时，每组至多有 \(q\) 条边，与 \eqref{eq:lower} 合并即得第一式。当 \(q=2\) 时，三边组必由上述两条同色边和一条交叉边组成，因此两备用支点都接向某个共享叶，且两条到该叶的边属于该组。两支点已经共享根 \(x\)，根外至多再共享一个邻点。该邻点的两条边颜色确定，所以至多有一个三边组。其余色组各至多两条边，得到 \(M\le2t+1\)，与 \eqref{eq:lower} 合并即得第二式。
+\end{proof}
+
+\section{平均度定理的证明}\label{sec:global}
+
+反设有正常边染色的反例。反复删除当前度 \(d\le\lfloor(k-1)/2\rfloor\) 的顶点。每次删除使势 \(2|E|-(k-1)|V|\) 增加 \(k-1-2d\ge0\)。因为初始势严格为正，空图的势为零，剩余图非空且保持严格平均度条件。删点也保持两项禁形、正常染色和避免彩虹 \(T_{r,a}\) 的性质。以下用 \(G\) 与 \(d\) 指剩余图及其度数，最小度至少为 \(\lceil k/2\rceil\ge r\)。
+
+若 \(r=1,\ a=0\)，平均度大于一给出度至少为二的顶点，从而有彩虹二边路径。若 \(r=1,\ a\ge1\)，剥离后最小度至少为二，正势还保证有度至少为 \(k=a+2\) 的顶点 \(x\)。经 \(x\) 的任一个邻点接出二边路径，两边异色，路径末端在 \(N(x)\) 外。根处避开这两色后还剩至少 \(d(x)-2\ge a\) 条边，可以补上直属叶。以下设 \(r\ge2\)。
+
+设 \(H=\{x:d(x)\ge k\}\)，\(L=V(G)\setminus H\)，分别称为高点集和低点集。先证
+\begin{equation}\label{eq:highneighbors}
+  d(y)\ge r+a \quad\Longrightarrow\quad |N(y)\cap H|\le r-1.
+\end{equation}
+若 \(y\) 有 \(r\) 个高邻点 \(u_1,\ldots,u_r\)，先保留这些根边，再选 \(a\) 条到其他邻点的根边。所保留的 \(r+a\) 个颜色互异。每个支点去掉这些颜色后至少有 \(k-(r+a)=r\) 条边可选。依次选各支点的叶边。处理 \(u_i\) 时，避开与任何未来支点共用的非根邻点。每个未来支点与 \(u_i\) 除了 \(y\) 至多共享一个邻点，这一步至多排除 \(r-i\) 条边。再避开前 \(i-1\) 条叶边的颜色，每种颜色至多排除一条边。先前的叶已预避当前支点的邻域，不另占预算。返回根的边已被保留色排除，新叶由无三角性落在 \(N(y)\) 外。至少还能选一条边，最终得到彩虹嵌入。故 \eqref{eq:highneighbors} 成立。
+
+\subsection{低点支出}
+
+对 \(y\in L\)，令 \(w(y)=\max\{2r-1-d(y),0\}\)，由 \(y\) 向每个高邻点支付 \(w(y)\)。证明总支付至多为 \((r-1)(k-1-d(y))\)。若 \(d(y)\ge r+a\)，由 \eqref{eq:highneighbors} 和 \(w(y)\le k-1-d(y)\) 即得。若 \(w(y)=0\)，支付为零。余下情形有 \(d(y)<r+a\) 且 \(w(y)>0\)。写 \(d(y)=r+e\)，其中 \(0\le e\le r-2\)。总支付至多为
+\[
+  d(y)w(y)=(r+e)(r-1-e)=r(r-1)-e(e+1)\le r(r-1).
+\]
+由 \(d(y)\le r+a-1\) 又得 \(k-1-d(y)\ge r\)，所需界成立。
+
+\subsection{高点收入}
+
+证明每个 \(x\in H\) 至少收到 \((r-1)(d(x)-(k-1))\)。取第~\ref{sec:local}~节的最大构形。若 \(t\ge r\)，可保留 \(r\) 条支路，并在根处选 \(a\) 条用色避开这 \(2r\) 种颜色的边，因为 \(d(x)\ge k\)。旧支点的根边已占用颜色，旧叶在 \(N(x)\) 外，因此这些边能作为直属叶边。由此 \(t\le r-1\)，且 \(q\ge d(x)-2t\ge a+2\)。
+
+\paragraph{至少三个备用支点。}
+若 \(q\ge3\)，由引理~\ref{lem:local}，
+\[
+  \sum_{u\in U}(d(u)-r)\le t+q(t+1-r)\le r-1 .
+\]
+各项非负，故每个 \(u\in U\) 均有 \(d(u)\le2r-1\)，属于 \(L\)。这些点的总支付为 \((r-1)q-\sum_{u\in U}(d(u)-r)\)，至少为 \((r-1)(q-1)\)。再由
+\[
+   q-1\ge d(x)-2t-1\ge d(x)-2r+1\ge d(x)-(k-1),
+\]
+得到所需收入。
+
+\paragraph{恰两个备用支点及等号换腿。}
+若 \(q=2\)，由 \(2\ge d(x)-2t\ge a+2\)、\(d(x)\ge2r+a\) 和 \(t\le r-1\) 得到 \(a=0,\ d(x)=2r,\ t=r-1\)。而 \(q=d(x)-|C\cap R|\) 给出 \(|C\cap R|=2t=|C|\)，所以每个旧色都出现在根处。设 \(U=\{u,v\}\)。由引理~\ref{lem:local}，\(d(u)+d(v)\le3r\)。此时 \(x\) 需要 \(r-1\) 个单位的收入。
+
+若 \(u,v\) 中有一个度至少为 \(2r\)，另一个的度恰为 \(r\)，支付 \(r-1\)。若两点均低且度数和至多 \(3r-1\)，两点合计至少支付 \(r-1\)。剩下的情形是两点均低且度数和为 \(3r\)，两点合计支付 \(r-2\)。若另有度至多 \(2r-2\) 的邻点，至少能再付一个单位。因此只需排除其余邻点度均至少为 \(2r-1\) 的情形。
+
+先设 \(r\ge3\)，让 \(u\) 是度较小的备用支点。由 \(d(v)\le2r-1\) 得到 \(d(u)\ge r+1\)。又因 \(3r<2(2r-1)\)，有 \(d(u)<2r-1\)。边 \(ux\) 和至多 \(t=r-1\) 条通往旧叶的边没有耗尽 \(u\) 的所有邻边，故可取一条候选边 \(uz\)。设其颜色为旧色 \(\alpha\)，同组另一色为 \(\beta\)。撤下该组旧支路，加上 \(xuz\)。新首边色原先未用，叶边沿用 \(\alpha\)，新支点、新叶与保留支路不冲突，所以新构形仍达到最大支路数。
+
+这次替换使用了原先未用的根色 \(c(xu)\)，并释放 \(\beta\)。基数等式 \(|C\cap R|=|C|\) 保证 \(\beta\) 确是某条根边 \(xy\) 的颜色。由于该色原先已用，\(y\notin\{u,v\}\)。其余根色的占用状态不变，所以两个新备用支点恰为 \(v,y\)。依剩余情形的假定，\(d(y)\ge2r-1>d(u)\)，故 \(d(v)+d(y)>3r\)。这与新最大构形的两支点度数和上界矛盾。
+
+\paragraph{\(r=2,\ a=0\) 的四根色。}
+在尚未排除的等号情形，根 \(x\) 的度为四，\(u,v\) 的度均为三，其他邻点的度也至少为三。依反例假设，\(x\) 处没有两条彩虹二边支路，所以任一从 \(x\) 出发的二边路径单独构成最大构形。若某条路径的末边颜色不在四个根色内，该构形就有 \(q=3\)，已由至少三个备用支点的情形得到足额收入。因此可设每条此类路径的末边颜色都属于根色集。
+
+对不同的根色 \(i,j\)，若根色 \(i\) 对应的支点在根外有颜色为 \(j\) 的边，就称方向 \(i\to j\) 可用。各支点度至少为三，且邻边颜色互异，所以每个 \(i\) 对应的三个方向中至多缺一个，总共至多缺四个。四个根色的三种完美配对把六个无序色对分成三组，也划分了十二个有向选择。某种配对至多缺一个方向。其两个色对都至少有一条可用路径，其中一个色对的两个方向都可用。先固定另一色对的一条路径。根与该路径的叶点至多共享两个支点，而三条候选路径的支点互异，所以有双方向的色对中至少一条路径不与固定路径重叶。所取的两条路径颜色互异，且叶都在 \(N(x)\) 外，得到所求的两条彩虹支路，矛盾。
+
+\subsection{汇总收支}
+
+所有高点的收入等于所有低点的支出，因为两边都对割上每条边 \(xy\)（\(x\in H,\ y\in L\)）计一次 \(w(y)\)。因此
+\[
+ (r-1)\sum_{x\in H}(d(x)-(k-1))
+ \le (r-1)\sum_{y\in L}(k-1-d(y)).
+\]
+约去正数 \(r-1\) 并用度数和恒等式，得到 \(2|E(G)|\le(k-1)|V(G)|\)，与剥离后仍为正势矛盾。定理~\ref{th:avg} 得证。
+
+\section{超立方体的精确极值}
+
+沿立方体的边走一步恰翻转一个坐标，并改变位串中 \(1\) 的个数的奇偶性，所以 \(Q_n\) 无三角。若两个不同位串共享邻点，经过该邻点的两步必翻转两个不同坐标。两端位串恰在这两个坐标不同，任一共同邻点只能由第一个位串翻转其中一个坐标得到。因此共同邻点至多有两个。这两项禁形性质传给所有普通子图。
+
+设 \(G\subseteq Q_n\)、\(n\ge1\)，且存在避免彩虹 \(T_{r,a}\) 的正常边染色。对非空的 \(G\)，定理~\ref{th:avg} 给出 \(2|E(G)|\le(k-1)|V(G)|\)，空子图也满足该式。又因为 \(|V(G)|\le2^n\) 且每个顶点度至多 \(n\)，故
+\[
+  |E(G)|\le\min\{n,k-1\}2^{n-1}.
+\]
+
+下界采用 Crawford、King 和 Spiro \cite[命题~1(2)]{CKS} 的已知匹配构造。令 \(m=\min\{n,k-1\}\)，保留全部顶点和前 \(m\) 个坐标方向的边。每个方向是含 \(2^{n-1}\) 条边的完美匹配，因为翻转该坐标给出无不动点的顶点配对。各匹配边集互不相交，每个匹配按方向赋一个颜色，得到正常边染色。边数为 \(m2^{n-1}\)，仅有 \(m<k\) 种颜色，故无彩虹 \(T_{r,a}\)。若 \(n\le k-1\)，该构造就是整个立方体。若 \(n\ge k-1\)，它还给出平均度恰为 \(k-1\) 的避免图，说明定理~\ref{th:avg} 的严格不等式不可放宽。\(Q_0\) 只有一个顶点，无边也无 \(T_{r,a}\) 子图。定理~\ref{th:cube} 得证。
+
+\section{形式验证与文献核查}
+
+上述手证只用有限图论。机器验证使用 Lean 4.14.0，仅依赖 \texttt{Init} 与项目模块。空缓存构建及独立复验使用 \texttt{--trust=0 -j1 -M256}。主声明及零维声明的公理依赖仅为 \texttt{propext}、\texttt{Classical.choice} 和 \texttt{Quot.sound}。
+
+\begin{itemize}
+  \item \texttt{Spider.rainbow\_subdivided\_star} 的参数是 \(r,a\in\N\) 且 \(r\ge1\)。图以非空无重复顶点列表和对称无自环的布尔邻接表示。颜色是顶点有序对到自然数的函数，在现有无向边上对称，正常性要求同顶点相接的边异色。任意有限图的边色都可以无损地重标为自然数。声明假设无三角、禁止五个互异顶点上的 \(K_{2,3}\) 以及定理~\ref{th:avg} 的严格不等式。结论是存在保树边邻接的顶点单射，且所有树边的像颜色互异。
+  \item \texttt{Spider.Cube.exact\_extremal} 以 \texttt{Fin n} \(\to\) \texttt{Bool} 表示 \(\{0,1\}^n\)。\texttt{Cubical} 只要求顶点列表内实际存在的边是立方体边，允许任选顶点及边的子集。声明对 \(n,r\ge1\) 和 \(a\in\N\) 同时给出任意正常边染色的上界与达到上界的生成见证。\texttt{Spider.Cube.exact\_zero} 给出零边上界和正常着色的单点见证。另有机器验证的构造表明在等号处不能保证存在所求彩虹树。
+\end{itemize}
+
+文献对照以 2026 年 12 月 7 日为核查日期，范围包括两篇超立方体论文的 arXiv 版本、题名与主题检索，以及 OpenAlex 的一层前向引文 \cite{OAlex}。OpenAlex 两项查询各返回一篇引用论文，均读回原文核对。Google Scholar 与 SciX 有访问限制，Semantic Scholar API 受限流。在上述范围内，未定位到对 \(r\ge2,\ 0\le a\le6r,\ (r,a)\ne(2,0)\) 的多支路区间给出相同平均度结论的先行一手文献。查新范围受索引与访问条件限制。
+
+\paragraph{AI 辅助与许可。}
+OpenAI Codex 与 ChatGPT 辅助推导证明、Lean 形式化、文献核查以及中英文稿的起草与互校。上述机器验证适用于列明的图论声明；文献覆盖和稿件排版另行核查。著作权 \(\copyright\) 2026 thriller1982。论文和文档采用 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}，配套代码采用 MIT License。
+
+\begin{thebibliography}{9}
+\bibitem{CKS}
+N. Crawford, D. King, and S. Spiro,
+\emph{Rainbow Erd\H{o}s--S\'os Conjectures},
+arXiv:2502.00135v1 (2025).
+\url{https://arxiv.org/abs/2502.00135v1}.
+
+\bibitem{CSSS}
+N. Crawford, M. Sankar, C. Schildkraut, and S. Spiro,
+\emph{Rainbow Trees in Hypercubes},
+arXiv:2508.14186v1 (2025).
+\url{https://arxiv.org/abs/2508.14186v1}.
+
+\bibitem{Halfpap}
+A. Halfpap,
+\emph{A note on the rainbow Tur\'an number of brooms with length 2 handles},
+arXiv:2512.15978v1 (2025).
+\url{https://arxiv.org/abs/2512.15978v1}.
+
+\bibitem{JR}
+D. Johnston and P. Rombach,
+\emph{Lower bounds for rainbow Tur\'an numbers of paths and other trees},
+arXiv:1901.03308v1 (2019).
+\url{https://arxiv.org/abs/1901.03308v1}.
+
+\bibitem{OAlex}
+OpenAlex 前向引文查询：
+\href{https://api.openalex.org/works?filter=cites:W4407123265}{W4407123265}、
+\href{https://api.openalex.org/works?filter=cites:W4415238287}{W4415238287}。
+核查日期 2026 年 12 月 7 日。
+\end{thebibliography}
+\end{document}

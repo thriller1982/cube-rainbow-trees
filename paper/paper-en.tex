@@ -1,0 +1,206 @@
+% Manuscript and documentation: Creative Commons Attribution 4.0 International.
+% Accompanying code: MIT License. Copyright (c) 2026 thriller1982.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Rainbow subdivided stars at a sharp average-degree threshold},
+  pdfauthor={thriller1982},pdflang={en}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rex}{\operatorname{ex}^{*}}
+\newcommand{\N}{\mathbb N}
+\title{Rainbow subdivided stars at a sharp\\ average-degree threshold}
+\author{thriller1982\\
+  \small ORCID \href{https://orcid.org/0009-0005-9968-512X}{0009-0005-9968-512X}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(T_{r,a}\) consist of \(r\) paths of length two and \(a\) single edges joined at a common root, with \(r\ge1\) and \(a\ge0\). We prove that every proper edge coloring of a nonempty finite simple \(\{K_3,K_{2,3}\}\)-free graph of average degree greater than \(2r+a-1\) contains a rainbow \(T_{r,a}\). The proof counts candidate edges at a maximum family of rainbow legs and uses a leg replacement in the equality case to complete a discharging argument. It applies in particular to subdivided stars with arbitrarily many legs and no single-edge legs. For subgraphs of the \(n\)-cube the exact relative rainbow extremal number is \(\min\{n,2r+a-1\}2^{n-1}\) for \(n\ge1\). The known coordinate-matching construction attains the bound. Both the average-degree and cube theorems have been checked in Lean.
+\end{abstract}
+
+\section{Statements and scope}
+
+Graphs are finite and simple. An edge coloring is \emph{proper} if incident edges have distinct colors. A copy is \emph{rainbow} if all its edge colors are distinct. All copies and forbidden subgraphs are ordinary subgraphs. The tree \(T_{r,a}\) has \(r\) length-two legs with internal vertices called \emph{joints}, and \(a\) single-edge legs. All legs meet only at the root. Put \(k=2r+a\).
+
+\begin{theorem}\label{th:avg}
+Let \(r\ge1\) and \(a\ge0\) be integers. If a nonempty graph \(G\) contains neither \(K_3\) nor \(K_{2,3}\) and
+\[
+  2|E(G)|>(2r+a-1)|V(G)|,
+\]
+then every proper edge coloring of \(G\) contains a rainbow copy of \(T_{r,a}\).
+\end{theorem}
+
+For a host \(H\), let \(\rex(H,F)\) be the largest number of edges in a subgraph of \(H\) that admits a proper coloring with no rainbow \(F\). A subgraph can omit both vertices and edges. Write \(Q_n\) for the graph on \(\{0,1\}^n\) whose edges join words differing in one coordinate.
+
+\begin{theorem}\label{th:cube}
+For \(r\ge1,\ a\ge0,\ k=2r+a\), and \(n\ge1\),
+\[
+  \rex(Q_n,T_{r,a})=\min\{n,k-1\}2^{n-1}.
+\]
+The bound holds for every proper coloring of every subgraph that avoids a rainbow \(T_{r,a}\) and is attained by a spanning subgraph. For \(n=0\) the extremal number is zero, attained by the single vertex.
+\end{theorem}
+
+Crawford, King and Spiro \cite[Conjecture 2]{CKS} conjectured that every \(k\)-edge tree has the same relative rainbow extremal number in \(Q_n\) as the \(k\)-edge star. Theorem~\ref{th:cube} gives the equality for \(T_{r,a}\). In the region \(n\ge k\), its upper bound follows from an average-degree result for the broader class of hosts in Theorem~\ref{th:avg}. In particular, \(a=0,\ r\ge3\) gives the infinite family obtained by subdividing every edge of an \(r\)-edge star once.
+
+\paragraph{Prior coverage.}
+For \(r=1\), the tree is a broom with a length-two handle. The argument in Halfpap \cite[Section 2]{Halfpap}, which corrects results of Johnston and Rombach \cite{JR}, already yields the required triangle-free bound. Indeed, in a rainbow-broom-free triangle-free graph, a vertex of degree at least \(k\) has only degree-one neighbors by the handle extension argument. Hence any component containing such a vertex is a star. For \(k\ge3\) its average degree is less than \(2\le k-1\), and all other components have maximum degree at most \(k-1\). The case \(k=2\) is the proper two-edge path at a vertex of degree at least two.
+
+The pair \((r,a)=(2,0)\) is the four-edge path, covered on the same hosts by \cite[Theorem 6(3)]{CKS}. The many-leaf bound of \cite[Theorem 6(4), with \(s=3\) in the \(K_{2,s}\) condition]{CKS} applies here when \(a>3k/4\), equivalently \(a>6r\). For \(r\ge2\) only the root can satisfy that leaf threshold, since a joint has just one leaf neighbor. For \(1\le n\le k-1\), the full cube gives the immediate extremal value.
+
+Crawford, King and Spiro \cite[Theorem 3(2)]{CKS} give a minimum-degree theorem for trees with at least \((k-1)/2\) leaves, covering this family. Their Theorem 3(3) also covers even-legged spiders at the minimum-degree threshold, including \(a=0\). Crawford, Sankar, Schildkraut and Spiro \cite[Theorem 1.2]{CSSS} give a minimum-degree theorem for cube subgraphs, which settles their stated Conjecture 1.1 for the full cube. Their Conjecture 4.3 concerns paths at a specified average-degree threshold. The conclusions here concern the family \(T_{r,a}\).
+
+\section{Maximum families of two-edge legs}\label{sec:local}
+
+Fix a proper edge coloring \(c\) of a \(\{K_3,K_{2,3}\}\)-free graph. Any two distinct vertices have at most two common neighbors: three common neighbors would give the five distinct vertices of a \(K_{2,3}\). Also, the last vertex of any two-edge path \(xuz\) lies outside \(N(x)\), since the graph is triangle-free.
+
+Fix a root \(x\). Choose a largest family of two-edge legs at \(x\) that meet only at \(x\) and have all their edge colors distinct. Such a family exists by finiteness, allowing the empty family. Let \(t\) be its size, \(Z\) its set of leaves, \(C\) its set of \(2t\) used colors, and \(R=\{c(xu):u\in N(x)\}\). Put
+\[
+ U=\{u\in N(x):c(xu)\notin C\},\qquad
+ q=|U|=d(x)-|C\cap R|\ge d(x)-2t .
+\]
+The two colors of each chosen leg form a block. These \(t\) blocks partition \(C\). A candidate is an edge \(uz\) with \(u\in U\) and \(z\notin Z\cup\{x\}\). The endpoint \(z\) lies outside \(N(x)\), so it cannot be a joint. Every \(z\in Z\) already shares its original joint with \(x\), and that joint is outside \(U\). Thus at most one edge from \(U\) reaches each old leaf. Writing \(M\) for the number of candidates gives
+\begin{equation}\label{eq:lower}
+  M\ge \sum_{u\in U}(d(u)-1)-t .
+\end{equation}
+
+\begin{lemma}\label{lem:local}
+For every such maximum family,
+\[
+\begin{aligned}
+ q\ge3 &\quad\Longrightarrow\quad
+    \sum_{u\in U}(d(u)-1)\le tq+t,\\
+ q=2 &\quad\Longrightarrow\quad
+    \sum_{u\in U}d(u)\le 3t+3 .
+\end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+Every candidate has a color in \(C\). Otherwise it extends the family by a leg with two distinct unused colors, since its first edge \(xu\) and the candidate meet at \(u\) and \(u\in U\).
+
+Consider a block \(\{\alpha,\beta\}\). A candidate of color \(\alpha\) and one of color \(\beta\) must share a joint or a leaf. If both endpoints on the respective sides differ, replace the original leg of that block by the two legs given by the candidates. The new first edges have distinct previously unused colors, and the two new last edges use only the colors of the removed block. The joints are distinct and outside the old joint set, and the leaves avoid all old leaves and \(N(x)\). This yields an admissible larger family.
+
+If only one block color occurs, its candidates number at most \(q\), by properness at the joints. If both colors occur, fix an \(\alpha\)-edge. At most one \(\beta\)-edge can meet it at each endpoint, so there are at most two \(\beta\)-edges. Interchanging the colors gives the same bound on \(\alpha\). If two \(\alpha\)-edges are \(uz,vw\), then \(u\ne v\) and \(z\ne w\) by properness. The only possible \(\beta\)-edges are \(uw,vz\), since each must meet both \(\alpha\)-edges. If both are present, \(u,v\) have three common neighbors \(x,z,w\), which is forbidden. Thus a block with both colors has at most three candidates.
+
+When \(q\ge3\), every block contributes at most \(q\), and \eqref{eq:lower} yields the first inequality. When \(q=2\), a block with three candidates consists of the two same-color edges and one cross edge described above. In particular it uses both edges from the two joints to a shared leaf. The two joints already share \(x\) and can share only one other neighbor. The colors on its two edges specify a single block, so at most one block contributes three candidates. The other blocks contribute at most two. Therefore \(M\le2t+1\), and \eqref{eq:lower} gives the second inequality.
+\end{proof}
+
+\section{Proof of the average-degree theorem}\label{sec:global}
+
+Suppose there is a properly colored counterexample. Delete vertices of current degree \(d\le\lfloor(k-1)/2\rfloor\) until none remain. Each deletion changes the potential \(2|E|-(k-1)|V|\) by \(k-1-2d\ge0\). The initial potential is positive and the empty graph has zero potential. The remaining graph is nonempty, still avoids a rainbow \(T_{r,a}\), and has minimum degree at least \(\lceil k/2\rceil\ge r\). Use \(G\) and \(d\) for this graph and its degrees.
+
+When \(r=1,a=0\), some vertex has degree at least two, which gives a rainbow two-edge path. For \(r=1,a\ge1\), the remaining minimum degree is at least two, and positivity of the potential gives a vertex \(x\) of degree at least \(k=a+2\). Choose any two-edge path starting at \(x\), using the degree of its first neighbor. Its colors differ and its last vertex lies outside \(N(x)\). At least \(d(x)-2\ge a\) edges at \(x\) use neither color. They supply the \(a\) single-edge legs. We now take \(r\ge2\).
+
+Let \(H=\{x:d(x)\ge k\}\) and \(L=V(G)\setminus H\). We first show
+\begin{equation}\label{eq:highneighbors}
+  d(y)\ge r+a \quad\Longrightarrow\quad |N(y)\cap H|\le r-1.
+\end{equation}
+If \(y\) has \(r\) high-degree neighbors \(u_1,\ldots,u_r\), reserve the edges \(yu_i\) and \(a\) edges from \(y\) to other neighbors. These \(r+a\) colors are distinct. At each joint at least \(k-(r+a)=r\) incident edges avoid the reserved colors. Choose the last edges in order. At \(u_i\), exclude any nonroot neighbor shared with a future joint. Each future joint shares at most one neighbor with \(u_i\) apart from \(y\), costing at most \(r-i\) edges. Exclude the \(i-1\) colors already chosen for last edges, each costing at most one more edge. Earlier leaves were chosen to avoid the present joint's neighborhood, so they cost no additional edges. The edge to \(y\) already has a reserved color, and the new leaf is outside \(N(y)\) by triangle-freeness. One of the \(r\) available edges remains, which proves the embedding and hence \eqref{eq:highneighbors}.
+
+\subsection{Payments at low-degree vertices}
+
+For \(y\in L\), let \(w(y)=\max\{2r-1-d(y),0\}\) and send \(w(y)\) from \(y\) to each neighbor in \(H\). We claim its total payment is at most \((r-1)(k-1-d(y))\). When \(d(y)\ge r+a\), this follows from \eqref{eq:highneighbors} and \(w(y)\le k-1-d(y)\). If \(w(y)=0\), the claim is immediate. Otherwise, when \(d(y)<r+a\), write \(d(y)=r+e\) with \(0\le e\le r-2\). The total payment is at most
+\[
+  d(y)w(y)=(r+e)(r-1-e)=r(r-1)-e(e+1)\le r(r-1).
+\]
+Here \(d(y)\le r+a-1\) implies \(k-1-d(y)\ge r\), proving the claim.
+
+\subsection{Receipts at high-degree vertices}
+
+We show that \(x\in H\) receives at least \((r-1)(d(x)-(k-1))\). Take a maximum family at \(x\) with the notation of Section~\ref{sec:local}. If \(t\ge r\), retain \(r\) of the legs and then use \(a\) root edges avoiding their \(2r\) colors, since \(d(x)\ge k\). Those edges meet neither a chosen joint nor a chosen leaf away from \(x\): joint edges have used colors and the leaves are outside \(N(x)\). Hence \(t\le r-1\), and \(q\ge d(x)-2t\ge a+2\).
+
+\paragraph{At least three available joints.}
+For \(q\ge3\), Lemma~\ref{lem:local} gives
+\[
+  \sum_{u\in U}(d(u)-r)\le t+q(t+1-r)\le r-1 .
+\]
+Each summand is nonnegative, so \(d(u)\le2r-1\) for every \(u\in U\). These joints lie in \(L\) and together send at least \((r-1)(q-1)\) to \(x\), since their payment is \((r-1)q-\sum_{u\in U}(d(u)-r)\). Also
+\[
+   q-1\ge d(x)-2t-1\ge d(x)-2r+1\ge d(x)-(k-1).
+\]
+This covers the required receipt.
+
+\paragraph{Two available joints and the equality case.}
+Suppose \(q=2\). From \(2\ge d(x)-2t\ge a+2\), \(d(x)\ge 2r+a\), and \(t\le r-1\), we have \(a=0,\ d(x)=2r,\ t=r-1\). Moreover \(q=d(x)-|C\cap R|\) implies \(|C\cap R|=2t=|C|\), so every old color occurs at the root. Write \(U=\{u,v\}\). Lemma~\ref{lem:local} gives \(d(u)+d(v)\le3r\), and \(x\) needs \(r-1\) units.
+
+If one of \(u,v\) has degree at least \(2r\), the other has degree exactly \(r\) and pays \(r-1\). If both are low and their degree sum is at most \(3r-1\), together they pay at least \(r-1\). In the remaining case both are low, their degree sum is \(3r\), and they pay \(r-2\). Another neighbor of degree at most \(2r-2\) supplies a further unit. It therefore suffices to rule out the case in which all other neighbors have degree at least \(2r-1\).
+
+First let \(r\ge3\) and label the smaller-degree joint \(u\). Since \(d(v)\le2r-1\), we have \(d(u)\ge r+1\). Also \(d(u)<2r-1\), since \(3r<2(2r-1)\). The edge to \(x\) and at most \(t=r-1\) edges to the old leaves cannot exhaust its incident edges. Take a candidate \(uz\), of some old color \(\alpha\), and let \(\beta\) be the other color of its block. Replace the leg of that block by \(xuz\). Its first color was unused, the last color is \(\alpha\), and its endpoints avoid the retained joints and leaves. The family still has maximum size.
+
+This replacement uses the previously unused root color \(c(xu)\) and releases \(\beta\). The equality \(|C\cap R|=|C|\) ensures that \(\beta\) is the color of a root edge \(xy\). Since it was previously used, \(y\notin\{u,v\}\). All other root colors keep their previous status, so the new available joints are exactly \(v,y\). Our assumption gives \(d(y)\ge2r-1>d(u)\), so \(d(v)+d(y)>3r\). This contradicts the two-joint inequality for the new maximum family.
+
+\paragraph{The four root colors when \(r=2,\ a=0\).}
+In the residual equality case, \(d(x)=4\), both \(u,v\) have degree three, and every other neighbor has degree at least three. Under the counterexample assumption there are no two rainbow two-edge legs at \(x\). Hence each individual two-edge path from \(x\) is a maximum family. If any uses a last color outside the four root colors, that family has \(q=3\) and the first receipt argument gives enough payment. We can therefore assume all last colors of two-edge paths from \(x\) are root colors.
+
+For distinct root colors \(i,j\), call the direction \(i\to j\) available if the joint on the root edge of color \(i\) has an edge of color \(j\) away from \(x\). Every joint has degree at least three, and incident colors are distinct, so each \(i\) has at most one missing direction among its three choices. At most four directions are missing in total. The three perfect matchings on the four colors partition the six unordered color pairs and therefore partition the twelve directions. Some matching has at most one missing direction. Its two pairs both have an available path and one pair has both directions available. Fix a path from the other pair. A leaf of that path can be shared by at most one of the two paths from the first pair, since \(x\) and that leaf have at most two common neighbors. The three paths use distinct joints, and all their leaves lie outside \(N(x)\). Thus we can take one path from each pair with different leaves. Their four colors are distinct, a contradiction.
+
+\subsection{Summing the payments}
+
+Total receipt over \(H\) equals total payment over \(L\), each being the sum of \(w(y)\) over edges \(xy\) of the cut with \(x\in H\) and \(y\in L\). Hence
+\[
+ (r-1)\sum_{x\in H}(d(x)-(k-1))
+ \le (r-1)\sum_{y\in L}(k-1-d(y)).
+\]
+Since \(r-1>0\), cancellation and the degree-sum identity give \(2|E(G)|\le(k-1)|V(G)|\). This contradicts the retained positive potential and proves Theorem~\ref{th:avg}.
+
+\section{The cube extremum}
+
+A step in the cube flips one bit and reverses the parity of the number of ones. Thus \(Q_n\) has no triangle. If two distinct words share a neighbor, the two steps between them flip different coordinates. The words then differ in exactly those two coordinates, and their common neighbor is obtained from the first word by flipping one of the two. There are at most two common neighbors. Both forbidden-subgraph properties pass to every subgraph.
+
+Let \(G\subseteq Q_n\) with \(n\ge1\) admit a proper coloring that avoids a rainbow \(T_{r,a}\). Theorem~\ref{th:avg} gives \(2|E(G)|\le(k-1)|V(G)|\) if \(G\) is nonempty. The inequality also holds for the empty graph. Since \(|V(G)|\le2^n\) and every vertex has degree at most \(n\), we obtain
+\[
+  |E(G)|\le\min\{n,k-1\}2^{n-1}.
+\]
+
+The matching construction of Crawford, King and Spiro \cite[Proposition 1(2)]{CKS} gives the lower bound. Put \(m=\min\{n,k-1\}\), keep all vertices, and retain the edges in the first \(m\) coordinate directions. Each direction is a perfect matching of size \(2^{n-1}\), since flipping that bit pairs vertices and has no fixed point. The matchings are disjoint. Give each matching its direction as color to obtain a proper coloring using \(m<k\) colors with exactly \(m2^{n-1}\) edges. If \(n\le k-1\) this is the full cube. If \(n\ge k-1\) the construction also gives average degree exactly \(k-1\) and shows that the strict inequality in Theorem~\ref{th:avg} is necessary. For \(Q_0\) there is one vertex, no edges, and no copy of \(T_{r,a}\). This completes the proof of Theorem~\ref{th:cube}.
+
+\section{Formal verification and literature check}
+
+The proofs above use only finite graph arguments. The Lean verification uses Lean 4.14.0 with \texttt{Init} and project modules. Clean builds and independent rechecks used \texttt{--trust=0 -j1 -M256}. The main declarations, including the zero-dimensional case, depend only on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\begin{itemize}
+  \item \texttt{Spider.rainbow\_subdivided\_star} takes \(r,a\in\N\) with \(r\ge1\), a graph given by a nonempty, duplicate-free vertex list and symmetric loopless Boolean adjacency, and a proper coloring. The coloring is a natural-number function on ordered pairs, symmetric on present edges, with no bound on its values. Any finite edge coloring in the theorem can be relabeled injectively by natural numbers. The declaration assumes triangle-freeness, exclusion of a \(K_{2,3}\) on five distinct vertices, and the same strict inequality as Theorem~\ref{th:avg}. It concludes existence of a vertex-injective adjacency-preserving map with all tree edge colors distinct.
+  \item \texttt{Spider.Cube.exact\_extremal} models \(\{0,1\}^n\) by \texttt{Fin n} \(\to\) \texttt{Bool}. The \texttt{Cubical} condition requires each present edge between listed vertices to be a cube edge, allowing any vertex subset and any subset of its cube edges. For \(n,r\ge1\) and \(a\in\N\), the declaration pairs the universal bound over proper colorings with a spanning attaining witness. \texttt{Spider.Cube.exact\_zero} gives the zero edge bound and the properly colored singleton witness. A separate verified construction shows that replacing the strict inequality by a non-strict one does not force the tree.
+\end{itemize}
+
+The literature comparison was checked on 7 December 2026 against the arXiv versions of the two cube papers, title and topic searches, and a first-level forward-citation check in OpenAlex \cite{OAlex}. The two OpenAlex queries each returned one citing work, examined in the original text. Google Scholar and SciX access was restricted, and the Semantic Scholar API was rate-limited. Within that check, we did not locate an earlier primary source giving the same average-degree conclusion for the multi-leg range \(r\ge2,\ 0\le a\le6r,\ (r,a)\ne(2,0)\). This is a bounded literature comparison, subject to incomplete indexing and access.
+
+\paragraph{AI assistance and licensing.}
+OpenAI Codex and ChatGPT assisted with proof development, the Lean formalization, literature checking, and drafting and cross-checking the two language versions. The mathematical verification described here applies to the stated graph-theoretic declarations. Literature coverage and manuscript presentation were reviewed separately. Copyright \(\copyright\) 2026 thriller1982. The manuscript and documentation are licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Accompanying code is licensed under the MIT License.
+
+\begin{thebibliography}{9}
+\bibitem{CKS}
+N. Crawford, D. King, and S. Spiro,
+\emph{Rainbow Erd\H{o}s--S\'os Conjectures},
+arXiv:2502.00135v1 (2025).
+\url{https://arxiv.org/abs/2502.00135v1}.
+
+\bibitem{CSSS}
+N. Crawford, M. Sankar, C. Schildkraut, and S. Spiro,
+\emph{Rainbow Trees in Hypercubes},
+arXiv:2508.14186v1 (2025).
+\url{https://arxiv.org/abs/2508.14186v1}.
+
+\bibitem{Halfpap}
+A. Halfpap,
+\emph{A note on the rainbow Tur\'an number of brooms with length 2 handles},
+arXiv:2512.15978v1 (2025).
+\url{https://arxiv.org/abs/2512.15978v1}.
+
+\bibitem{JR}
+D. Johnston and P. Rombach,
+\emph{Lower bounds for rainbow Tur\'an numbers of paths and other trees},
+arXiv:1901.03308v1 (2019).
+\url{https://arxiv.org/abs/1901.03308v1}.
+
+\bibitem{OAlex}
+OpenAlex, citing-work queries for \href{https://api.openalex.org/works?filter=cites:W4407123265}{W4407123265}
+and \href{https://api.openalex.org/works?filter=cites:W4415238287}{W4415238287},
+checked 7 December 2026.
+\end{thebibliography}
+\end{document}

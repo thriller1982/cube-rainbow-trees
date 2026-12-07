@@ -1,0 +1,14 @@
+*.olean
+*.ilean
+.lake/
+.lean-audit-*/
+__pycache__/
+*.pyc
+/paper/build-*/
+*.aux
+*.out
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex
+*.synctex.gz
