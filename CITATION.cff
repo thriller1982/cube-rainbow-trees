@@ -5,6 +5,10 @@ type: software
 authors:
   - name: "thriller1982"
     orcid: "https://orcid.org/0009-0005-9968-512X"
+version: "1.0.0"
+date-released: 2026-12-07
+doi: "10.5281/zenodo.24921130"
+repository-code: "https://github.com/thriller1982/cube-rainbow-trees"
 license: MIT
 keywords:
   - rainbow trees

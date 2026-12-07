@@ -8,6 +8,14 @@ For every n ≥ 1, the relative rainbow extremal number in Qₙ is min(n,k−1)�
 
 [English paper](paper/paper-en.pdf) · [中文论文](paper/paper-zh.pdf) · [Review](REVIEW.md) · [Literature audit](LITERATURE-AUDIT.md) · [Build results](BUILD-RESULTS.md)
 
+## Cite
+
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24921130.svg)](https://doi.org/10.5281/zenodo.24921130)
+
+thriller1982 (2026), _Rainbow subdivided stars at a sharp average-degree threshold_, version 1.0.0. [GitHub release](https://github.com/thriller1982/cube-rainbow-trees/releases/tag/v1.0.0) · [Zenodo version DOI](https://doi.org/10.5281/zenodo.24921130).
+
+Main Lean declarations: `Spider.rainbow_subdivided_star`, `Spider.Cube.exact_extremal`, `Spider.Cube.exact_zero`.
+
 ## Reproduce
 
 From the repository root in PowerShell 7 with Lean 4.14.0 on PATH:
