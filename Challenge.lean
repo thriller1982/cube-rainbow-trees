@@ -92,14 +92,6 @@ structure Embedding (G : Graph V) (color : V → V → Nat) (r a : Nat) where
   rainbow : ∀ {e f : TreeEdge r a},
     color (map e.source) (map e.target) = color (map f.source) (map f.target) → e = f
 
-/-- The strict average-degree threshold is expressed by cross multiplication. -/
-theorem rainbow_subdivided_star (G : Graph V) (color : V → V → Nat)
-    (r a : Nat) (hr : 1 ≤ r) (_nonempty : G.vertices ≠ [])
-    (proper : Proper G color) (noTriangle : G.triangleFree) (noK23 : ¬G.hasK23)
-    (density : 2 * G.edgeCount > (2*r+a-1) * G.vertices.length) :
-    Nonempty (Embedding G color r a) := by
-  sorry
-
 namespace Finite
 
 universe v
@@ -144,7 +136,11 @@ def enabled (n m : Nat) : List (Fin n) :=
 
 theorem mem_enabled {n m : Nat} {i : Fin n} :
     i ∈ enabled n m ↔ i.val < m := by
-  simp [enabled, mem_directions]
+  constructor
+  · intro h
+    exact of_decide_eq_true (List.mem_filter.mp h).2
+  · intro h
+    exact List.mem_filter.mpr ⟨mem_directions i, decide_eq_true h⟩
 
 def prepend {n : Nat} (b : Bool) (x : Word n) : Word (n+1) :=
   Fin.cases b x
@@ -215,7 +211,12 @@ def adjacent {n : Nat} (m : Nat) (x y : Word n) : Bool :=
 
 theorem adjacent_iff {n m : Nat} {x y : Word n} :
     adjacent m x y = true ↔ ∃ i : Fin n, i.val < m ∧ flip i x = y := by
-  simp [adjacent, List.any_eq_true, mem_enabled, sameBits_iff]
+  constructor
+  · intro h
+    obtain ⟨i, hi, he⟩ := List.any_eq_true.mp h
+    exact ⟨i, mem_enabled.mp hi, sameBits_iff.mp he⟩
+  · rintro ⟨i, hi, he⟩
+    exact List.any_eq_true.mpr ⟨i, mem_enabled.mpr hi, sameBits_iff.mpr he⟩
 
 theorem adjacent_symm {n : Nat} (m : Nat) (x y : Word n) :
     adjacent m x y = adjacent m y x := by
@@ -256,6 +257,24 @@ def coordinateColor {n : Nat} (x y : Word n) : Nat :=
   firstDiff x y n (directions n)
 
 def extremalSize (n r a : Nat) : Nat := min n (2*r+a-1) * 2^(n-1)
+
+end Cube
+end Spider
+
+namespace Spider
+
+universe u
+variable {V : Type u}
+
+/-- The strict average-degree threshold is expressed by cross multiplication. -/
+theorem rainbow_subdivided_star (G : Graph V) (color : V → V → Nat)
+    (r a : Nat) (hr : 1 ≤ r) (_nonempty : G.vertices ≠ [])
+    (proper : Proper G color) (noTriangle : G.triangleFree) (noK23 : ¬G.hasK23)
+    (density : 2 * G.edgeCount > (2*r+a-1) * G.vertices.length) :
+    Nonempty (Embedding G color r a) := by
+  sorry
+
+namespace Cube
 
 /-- Exact relative extremum in every positive dimension. -/
 theorem exact_extremal {n r a : Nat} (hn : 1 ≤ n) (hr : 1 ≤ r) :

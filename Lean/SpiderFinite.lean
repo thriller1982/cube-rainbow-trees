@@ -1,6 +1,6 @@
 module
 
-public import Init
+public import StatementModel
 
 @[expose] public section
 
@@ -30,21 +30,6 @@ theorem pairwiseOfMembers {R : A → A → Prop} (symm : ∀ {x y}, R x y → R 
       · subst y
         exact symm (ha x ex)
       · exact ih htail ex ey
-
-theorem nodupMapOn {f : A → B} {xs : List A} (h : xs.Nodup)
-    (inject : ∀ x ∈ xs, ∀ y ∈ xs, f x = f y → x = y) : (xs.map f).Nodup := by
-  induction xs with
-  | nil => exact List.Pairwise.nil
-  | cons x xs ih =>
-    obtain ⟨hx, hxs⟩ := List.nodup_cons.mp h
-    apply List.nodup_cons.mpr
-    constructor
-    · intro hm
-      obtain ⟨y, hy, hey⟩ := List.mem_map.mp hm
-      have : y = x := inject y (List.mem_cons_of_mem _ hy) x List.mem_cons_self hey
-      exact hx (this ▸ hy)
-    · exact ih hxs (fun y hy z hz => inject y (List.mem_cons_of_mem _ hy) z
-        (List.mem_cons_of_mem _ hz))
 
 theorem lengthSubset [DecidableEq A] {xs ys : List A} (hx : xs.Nodup)
     (h : xs ⊆ ys) : xs.length ≤ ys.length := by

@@ -7,8 +7,6 @@ public import CubeColor
 namespace Spider
 namespace Cube
 
-def extremalSize (n r a : Nat) : Nat := min n (2*r+a-1) * 2^(n-1)
-
 /-- This side allows an arbitrary choice of vertices, edges, and proper coloring. -/
 theorem extremal_upper {n r a : Nat} (hn : 1 ≤ n) (hr : 1 ≤ r)
     (G : Graph (Word n)) (hG : Cubical G)

@@ -8,16 +8,6 @@ namespace Spider
 namespace Cube
 open Finite
 
-/-- All vertices are retained. The permitted flip indices are strictly below m. -/
-def prefixCube (n m : Nat) : Graph (Word n) where
-  vertices := words n
-  distinct := words_nodup n
-  adj := adjacent m
-  symmetric := adjacent_symm m
-  loopless := adjacent_loopless m
-
-def cube (n : Nat) : Graph (Word n) := prefixCube n n
-
 theorem prefix_adj_iff {n m : Nat} {x y : Word n} :
     (prefixCube n m).Adj x y ↔ ∃ i : Fin n, i.val < m ∧ flip i x = y :=
   adjacent_iff
@@ -84,11 +74,6 @@ theorem prefix_commonBound (n m : Nat) : (prefixCube n m).commonBound := by
 
 theorem prefix_noK23 (n m : Nat) : ¬ (prefixCube n m).hasK23 :=
   (Graph.commonBound_iff _).mp (prefix_commonBound n m)
-
-/-- Ordinary subgraph on any subset of the cube vertices, with arbitrary edges deleted.
-    Every value of the vertex type is already a vertex of the full cube. -/
-def Cubical {n : Nat} (G : Graph (Word n)) : Prop :=
-  ∀ x ∈ G.vertices, ∀ y ∈ G.vertices, G.Adj x y → (cube n).Adj x y
 
 theorem prefix_cubical (n m : Nat) : Cubical (prefixCube n m) := by
   intro x _ y _ h

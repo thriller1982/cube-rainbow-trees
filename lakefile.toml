@@ -27,6 +27,7 @@ roots = [
   "SpiderPacking",
   "SpiderPayment",
   "SpiderTheorem",
+  "StatementModel",
 ]
 
 [[lean_lib]]

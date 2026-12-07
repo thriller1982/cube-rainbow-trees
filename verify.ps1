@@ -6,13 +6,18 @@
 param([switch]$Clean)
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
-$modules = @('SpiderFinite','SpiderGraph','SpiderPacking','SpiderExchange','SpiderCandidates','SpiderBlocks','SpiderLocal','SpiderFinish','SpiderGreedy','SpiderPayment','SpiderCritical','SpiderFour','SpiderTheorem','SpiderControls','CubeBits','CubeGraph','CubeDegree','CubeColor','CubeExtremal','CubeControls')
+$modules = @('StatementModel','SpiderFinite','SpiderGraph','SpiderPacking','SpiderExchange','SpiderCandidates','SpiderBlocks','SpiderLocal','SpiderFinish','SpiderGreedy','SpiderPayment','SpiderCritical','SpiderFour','SpiderTheorem','SpiderControls','CubeBits','CubeGraph','CubeDegree','CubeColor','CubeExtremal','CubeControls')
 $audits = @('SpiderAuditRun','CubeAuditRun')
 $allowed = @('propext','Classical.choice','Quot.sound')
 foreach ($dir in 'Lean','Audit') {
     $expected=if($dir -eq 'Lean'){$modules}else{$audits}
     $actual=@(Get-ChildItem -LiteralPath (Join-Path $root $dir) -File -Filter '*.lean' | ForEach-Object BaseName)
     if(Compare-Object @($expected | Sort-Object) @($actual | Sort-Object)){throw "Unexpected modules in $dir"}
+}
+$model = Get-Content -LiteralPath (Join-Path $root 'Lean/StatementModel.lean') -Raw
+$challenge = Get-Content -LiteralPath (Join-Path $root 'Challenge.lean') -Raw
+if (!$challenge.StartsWith($model, [StringComparison]::Ordinal)) {
+    throw 'The Challenge model differs from Lean/StatementModel.lean'
 }
 $seen=@()
 foreach ($m in ($modules+$audits)) {

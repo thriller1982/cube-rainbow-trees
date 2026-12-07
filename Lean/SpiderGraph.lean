@@ -10,17 +10,7 @@ open Finite
 universe u
 variable {V : Type u}
 
-/-- The vertex list is the finite domain. Adjacency outside it is immaterial. -/
-structure Graph (V : Type u) where
-  vertices : List V
-  distinct : vertices.Nodup
-  adj : V → V → Bool
-  symmetric : ∀ x y, adj x y = adj y x
-  loopless : ∀ x, adj x x = false
-
 namespace Graph
-
-def Adj (G : Graph V) (x y : V) : Prop := G.adj x y = true
 
 theorem rev {G : Graph V} {x y : V} (h : G.Adj x y) : G.Adj y x :=
   (G.symmetric x y).symm.trans h
@@ -31,18 +21,6 @@ theorem ne {G : Graph V} {x y : V} (h : G.Adj x y) : x ≠ y := by
   have hh := G.loopless x
   unfold Adj at h
   simp [hh] at h
-
-def triangleFree (G : Graph V) : Prop :=
-  ∀ x ∈ G.vertices, ∀ y ∈ G.vertices, ∀ z ∈ G.vertices,
-    G.Adj x y → G.Adj y z → G.Adj z x → False
-
-def common (G : Graph V) (x y u : V) : Prop :=
-  u ∈ G.vertices ∧ G.Adj x u ∧ G.Adj y u
-
-/-- A forbidden copy is a subgraph, with five distinct vertices. -/
-def hasK23 (G : Graph V) : Prop :=
-  ∃ x y u v w, (∀ t ∈ [x,y,u,v,w], t ∈ G.vertices) ∧
-    [x,y,u,v,w].Nodup ∧ G.common x y u ∧ G.common x y v ∧ G.common x y w
 
 def commonBound (G : Graph V) : Prop :=
   ∀ x ∈ G.vertices, ∀ y ∈ G.vertices, x ≠ y →
@@ -86,12 +64,6 @@ theorem neighbor_iff {G : Graph V} {x y : V} :
 
 theorem neighbors_nodup (G : Graph V) (x : V) : (G.neighbors x).Nodup :=
   nodupFilter G.distinct
-
-def edgesOn (adj : V → V → Bool) : List V → Nat
-  | [] => 0
-  | x :: xs => xs.countP (adj x) + edgesOn adj xs
-
-def edgeCount (G : Graph V) : Nat := edgesOn G.adj G.vertices
 
 theorem degreeSumOn (G : Graph V) (xs : List V) :
     sumBy xs (fun x => xs.countP (G.adj x)) = 2 * edgesOn G.adj xs := by
@@ -234,11 +206,6 @@ theorem exists_degree_gt {G : Graph V} {b : Nat} (h : G.Dense b) :
 
 end Graph
 
-def Proper (G : Graph V) (color : V → V → Nat) : Prop :=
-  (∀ x ∈ G.vertices, ∀ y ∈ G.vertices, G.Adj x y → color x y = color y x) ∧
-  ∀ x ∈ G.vertices, ∀ y ∈ G.vertices, ∀ z ∈ G.vertices,
-    G.Adj x y → G.Adj x z → color x y = color x z → y = z
-
 theorem Proper.inside {H G : Graph V} {color : V → V → Nat}
     (p : Proper G color) (hi : H.Inside G) : Proper H color := by
   constructor
@@ -247,37 +214,6 @@ theorem Proper.inside {H G : Graph V} {color : V → V → Nat}
   · intro x hx y hy z hz hxy hxz hc
     exact p.2 x (hi.vertices hx) y (hi.vertices hy) z (hi.vertices hz)
       (hi.adjacent hx hy hxy) (hi.adjacent hx hz hxz) hc
-
-inductive TreeVertex (r a : Nat) where
-  | root
-  | joint (i : Fin r)
-  | leaf (i : Fin r)
-  | direct (i : Fin a)
-
-inductive TreeEdge (r a : Nat) where
-  | stem (i : Fin r)
-  | tip (i : Fin r)
-  | direct (i : Fin a)
-
-def TreeEdge.source {r a : Nat} : TreeEdge r a → TreeVertex r a
-  | .stem _ => .root
-  | .tip i => .joint i
-  | .direct _ => .root
-
-def TreeEdge.target {r a : Nat} : TreeEdge r a → TreeVertex r a
-  | .stem i => .joint i
-  | .tip i => .leaf i
-  | .direct i => .direct i
-
-/-- Ordinary subgraph embedding. The two injectivity conditions concern the
-    vertex map and the colors of the listed tree edges. -/
-structure Embedding (G : Graph V) (color : V → V → Nat) (r a : Nat) where
-  map : TreeVertex r a → V
-  vertex : ∀ v, map v ∈ G.vertices
-  injective : ∀ {u v}, map u = map v → u = v
-  edge : ∀ e : TreeEdge r a, G.Adj (map e.source) (map e.target)
-  rainbow : ∀ {e f : TreeEdge r a},
-    color (map e.source) (map e.target) = color (map f.source) (map f.target) → e = f
 
 def Embedding.lift {G H : Graph V} {c : V → V → Nat} {r a : Nat}
     (E : Embedding H c r a) (h : H.Inside G) : Embedding G c r a where

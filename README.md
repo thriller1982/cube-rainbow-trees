@@ -33,7 +33,9 @@ allows ordinary non-induced and nonspanning cube subgraphs.
 
 Palomar compares the three declarations above using the self-contained
 Challenge.lean, the proofs exported by Solution.lean, and the settings in
-comparator.json and formalization.yaml. The Palomar GitHub Actions workflow
+comparator.json and formalization.yaml. Keep the model at the start of
+Challenge.lean identical to Lean/StatementModel.lean. The verification script
+checks this agreement. The Palomar GitHub Actions workflow
 runs mechanical preflight against the exact branch commit. BUILD-RESULTS.md
 records the original v1.0.0 release audit.
 

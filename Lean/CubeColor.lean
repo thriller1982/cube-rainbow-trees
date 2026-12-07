@@ -8,14 +8,6 @@ namespace Spider
 namespace Cube
 open Finite
 
-def firstDiff {n : Nat} (x y : Word n) (fallback : Nat) : List (Fin n) → Nat
-  | [] => fallback
-  | i :: is => if x i = y i then firstDiff x y fallback is else i.val
-
-/-- Edges are colored by the coordinate they flip. The fallback concerns nonedges. -/
-def coordinateColor {n : Nat} (x y : Word n) : Nat :=
-  firstDiff x y n (directions n)
-
 theorem firstDiff_flip {n : Nat} (x : Word n) (i : Fin n) (fallback : Nat)
     {is : List (Fin n)} (h : i ∈ is) :
     firstDiff x (flip i x) fallback is = i.val := by
