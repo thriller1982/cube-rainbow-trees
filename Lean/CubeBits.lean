@@ -1,4 +1,8 @@
-import SpiderTheorem
+module
+
+public import SpiderTheorem
+
+@[expose] public section
 
 namespace Spider
 namespace Cube
@@ -15,7 +19,7 @@ theorem mem_directions {n : Nat} (i : Fin n) : i ∈ directions n := by
   | zero => exact Fin.elim0 i
   | succ n ih =>
     refine Fin.cases (i := i) ?_ (fun j => ?_)
-    · exact List.mem_cons_self _ _
+    · exact List.mem_cons_self
     · exact List.mem_cons_of_mem _ (List.mem_map.mpr ⟨j,ih j,rfl⟩)
 
 theorem directions_nodup (n : Nat) : (directions n).Nodup := by
@@ -49,12 +53,10 @@ theorem enabled_length (n m : Nat) : (enabled n m).length = min n m := by
     | succ m =>
       unfold enabled
       simp only [directions, List.filter_cons, Fin.val_zero, Nat.zero_lt_succ,
-        if_true, List.length_cons, List.filter_map, List.length_map,
+        List.filter_map,
         Function.comp_def, Fin.val_succ, Nat.succ_lt_succ_iff]
       simp
-      change (enabled n m).length + 1 = min (n+1) (m+1)
-      rw [ih]
-      omega
+      simpa only [enabled] using ih m
 
 def prepend {n : Nat} (b : Bool) (x : Word n) : Word (n+1) :=
   Fin.cases b x
@@ -87,7 +89,7 @@ theorem mem_words {n : Nat} (x : Word n) : x ∈ words n := by
       funext i
       exact Fin.elim0 i
     rw [e]
-    exact List.mem_cons_self _ _
+    exact List.mem_cons_self
   | succ n ih =>
     have hh := ih (tail x)
     have h := prepend_eta x

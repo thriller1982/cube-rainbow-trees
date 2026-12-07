@@ -18,14 +18,24 @@ Main Lean declarations: `Spider.rainbow_subdivided_star`, `Spider.Cube.exact_ext
 
 ## Reproduce
 
-From the repository root in PowerShell 7 with Lean 4.14.0 on PATH:
+This branch pins Lean 4.35.0-rc2 and uses only Lean core. From the repository
+root in PowerShell 7 with the pinned toolchain available:
 
 ```powershell
 ./verify.ps1 -Clean
 python -B ./independent_check.py
 ```
 
-The first command compiles sequentially from an empty cache with `--trust=0 -j1 -M256` and removes that cache after the run. It verifies all source hashes against `LEAN-BASELINE-SHA256.txt`, checks dependencies and disallowed tokens, and audits 40 Lean declarations. The second command is a separate bounded regression check, not a proof. Genuine non-induced and nonspanning cube subgraphs are supported by the model.
+The first command compiles sequentially from an empty private cache and checks
+the proof and audit source hashes, imports, and 40 declaration axiom reports.
+The Python check independently enumerates bounded test cases. The model
+allows ordinary non-induced and nonspanning cube subgraphs.
+
+Palomar compares the three declarations above using the self-contained
+Challenge.lean, the proofs exported by Solution.lean, and the settings in
+comparator.json and formalization.yaml. The Palomar GitHub Actions workflow
+runs mechanical preflight against the exact branch commit. BUILD-RESULTS.md
+records the original v1.0.0 release audit.
 
 For TeX rebuilds, use `paper/build-offline.ps1` with preinstalled MiKTeX XeLaTeX, xeCJK, SimSun and SimHei. The script disables fetching missing packages and writes to a new run directory. The checked PDFs are included so TeX is not required for the proof checks.
 

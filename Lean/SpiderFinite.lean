@@ -1,4 +1,8 @@
-import Init
+module
+
+public import Init
+
+@[expose] public section
 
 namespace Spider
 namespace Finite
@@ -8,7 +12,7 @@ variable {A : Type u} {B : Type v}
 
 theorem nodupFilter {p : A → Bool} {xs : List A} (h : xs.Nodup) :
     (xs.filter p).Nodup :=
-  List.Nodup.sublist (List.filter_sublist xs) h
+  List.Nodup.sublist (List.filter_sublist) h
 
 theorem pairwiseOfMembers {R : A → A → Prop} (symm : ∀ {x y}, R x y → R y x)
     {xs : List A} (h : xs.Pairwise R) {x y : A} (hx : x ∈ xs) (hy : y ∈ xs)
@@ -37,7 +41,7 @@ theorem nodupMapOn {f : A → B} {xs : List A} (h : xs.Nodup)
     constructor
     · intro hm
       obtain ⟨y, hy, hey⟩ := List.mem_map.mp hm
-      have : y = x := inject y (List.mem_cons_of_mem _ hy) x (List.mem_cons_self _ _) hey
+      have : y = x := inject y (List.mem_cons_of_mem _ hy) x List.mem_cons_self hey
       exact hx (this ▸ hy)
     · exact ih hxs (fun y hy z hz => inject y (List.mem_cons_of_mem _ hy) z
         (List.mem_cons_of_mem _ hz))
@@ -48,7 +52,7 @@ theorem lengthSubset [DecidableEq A] {xs ys : List A} (hx : xs.Nodup)
   | nil => simp
   | cons x xs ih =>
     obtain ⟨hn, hd⟩ := List.nodup_cons.mp hx
-    have hm : x ∈ ys := h (List.mem_cons_self _ _)
+    have hm : x ∈ ys := h List.mem_cons_self
     have hs : xs ⊆ ys.erase x := by
       intro y hy
       have hyx : y ≠ x := fun e => hn (e ▸ hy)
@@ -96,7 +100,7 @@ theorem sumBy_le {xs : List A} {f g : A → Nat}
   | nil => simp
   | cons x xs ih =>
     simp only [sumBy_cons]
-    exact Nat.add_le_add (h x (List.mem_cons_self _ _)) (ih (fun y hy => h y (List.mem_cons_of_mem _ hy)))
+    exact Nat.add_le_add (h x List.mem_cons_self) (ih (fun y hy => h y (List.mem_cons_of_mem _ hy)))
 
 theorem sumBy_congr {xs : List A} {f g : A → Nat}
     (h : ∀ x ∈ xs, f x = g x) : sumBy xs f = sumBy xs g :=

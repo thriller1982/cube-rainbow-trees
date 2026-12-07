@@ -1,4 +1,8 @@
-import CubeExtremal
+module
+
+public import CubeExtremal
+
+@[expose] public section
 
 namespace Spider
 namespace Cube

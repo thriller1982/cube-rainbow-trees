@@ -1,4 +1,8 @@
-import SpiderFour
+module
+
+public import SpiderFour
+
+@[expose] public section
 
 namespace Spider
 open Finite
@@ -58,7 +62,7 @@ theorem receipt_bound (hc : Proper G c) (ht : G.triangleFree) (hk : G.commonBoun
       have ee : (free G c x [p]).length + 2*[p].length = G.degree x := by
         rw [eq',four]
         rfl
-      obtain ⟨y,hy,he⟩ := used_in_root_of_eq hc hx ee (tip_mem (List.mem_cons_self _ _))
+      obtain ⟨y,hy,he⟩ := used_in_root_of_eq hc hx ee (tip_mem List.mem_cons_self)
       exact ⟨y,hy,he.symm⟩
     obtain ⟨qs,hq,pack⟩ := four_root hk hc hx four neigh pal
     exact none (pack.finish hc ht hx (hq.trans r2.symm) hd)
@@ -130,14 +134,14 @@ theorem rainbow_subdivided_star (G : Graph V) (color : V → V → Nat)
     have noH : ¬ Nonempty (Embedding H color r a) := fun ⟨e⟩ => noG ⟨e.lift hi⟩
     let surplus (x : V) := H.degree x - (k-1)
     let deficit (x : V) := k-1-H.degree x
-    have rec : sumBy H.vertices (fun x => (r-1)*surplus x) ≤
+    have receipts : sumBy H.vertices (fun x => (r-1)*surplus x) ≤
         sumBy H.vertices (fun x => if k ≤ H.degree x then received H r x else 0) := by
       apply sumBy_le
       intro x hx
       by_cases he : k ≤ H.degree x
-      · rw [if_pos he]
+      · rw [ite_eq_left he]
         exact receipt_bound hc ht hk h2 mn noH hx he
-      · rw [if_neg he]
+      · rw [ite_eq_right he]
         have hz : surplus x = 0 := by unfold surplus; omega
         simp [hz]
     have few (y : V) (hy : y ∈ H.vertices) (he : r+a ≤ H.degree y) :
@@ -149,8 +153,8 @@ theorem rainbow_subdivided_star (G : Graph V) (color : V → V → Nat)
     have pay : sumBy H.vertices (fun y => (highNeighbors H y k).length * weight H r y) ≤
         sumBy H.vertices (fun y => (r-1)*deficit y) := by
       exact sumBy_le (fun y hy => payment_bound hr mn few hy)
-    rw [receipt_flip] at rec
-    have bound := Nat.le_trans rec pay
+    rw [receipt_flip] at receipts
+    have bound := Nat.le_trans receipts pay
     rw [sumBy_mul,sumBy_mul] at bound
     have net := Nat.le_of_mul_le_mul_left bound (show 0 < r-1 by omega)
     have accounting : sumBy H.vertices H.degree + sumBy H.vertices deficit =

@@ -1,3 +1,5 @@
+module
+
 import CubeControls
 
 #check @Spider.Cube.exact_extremal

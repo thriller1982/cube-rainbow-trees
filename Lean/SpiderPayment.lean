@@ -1,4 +1,8 @@
-import SpiderGreedy
+module
+
+public import SpiderGreedy
+
+@[expose] public section
 
 namespace Spider
 open Finite
@@ -53,8 +57,8 @@ theorem receipt_flip (G : Graph V) (r k : Nat) :
   have eq1 (u : V) : (if k ≤ G.degree u then received G r u else 0) =
       sumBy G.vertices (f u) := by
     by_cases h : k ≤ G.degree u
-    · simp only [h, if_true, received, Graph.neighbors, sumBy_filter, f, true_and, Graph.Adj]
-    · simp only [h, if_false, f, false_and, sumBy_const, Nat.zero_mul]
+    · simp only [h, ite_true, received, Graph.neighbors, sumBy_filter, f, true_and]
+    · simp only [h, ite_false, f, false_and, sumBy_const, Nat.zero_mul]
   have eq2 (y : V) : sumBy G.vertices (fun u => f u y) =
       (highNeighbors G y k).length * weight G r y := by
     have hh : highNeighbors G y k = G.vertices.filter (fun u =>
@@ -64,7 +68,7 @@ theorem receipt_flip (G : Graph V) (r k : Nat) :
       apply congrArg (fun p => G.vertices.filter p)
       funext u
       rw [G.symmetric y u]
-      by_cases h : k ≤ G.degree u <;> cases b : G.adj u y <;> simp [h,b,Graph.Adj]
+      by_cases h : k ≤ G.degree u <;> cases G.adj u y <;> simp [h]
     rw [hh]
     have he := sumBy_filter G.vertices (fun u => decide (k ≤ G.degree u ∧ G.adj u y = true))
       (fun _ => weight G r y)
@@ -149,7 +153,6 @@ theorem two_free_degrees {r : Nat} (hm : Maximum G c x ls) (hc : Proper G c)
   by_cases h : 3 ≤ us.length
   · have hh := free_excess hm hc hk hx mn ht hr h
     have h2 := sumBy_two_le (fun u => G.degree u-r) hu hv hn
-    dsimp only at h2
     have hu' := mn u (Graph.neighbor_iff.mp (mem_free.mp hu).1).1
     have hv' := mn v (Graph.neighbor_iff.mp (mem_free.mp hv).1).1
     omega

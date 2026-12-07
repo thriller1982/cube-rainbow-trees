@@ -1,4 +1,8 @@
-import SpiderPayment
+module
+
+public import SpiderPayment
+
+@[expose] public section
 
 namespace Spider
 open Finite
@@ -50,7 +54,7 @@ theorem list_two {A : Type u} {ys : List A} (h : ys.length = 2) :
       have hz : vs.length = 0 := by
         simp only [List.length_cons] at h
         omega
-      rw [List.length_eq_zero.mp hz]
+      rw [List.eq_nil_of_length_eq_zero hz]
       exact ⟨u,v,rfl⟩
 
 /-- All configurations at a high vertex with insufficient receipts have this
@@ -106,7 +110,7 @@ theorem candidate_at {u : V} (hu : u ∈ free G c x ls)
   have hl := outlet_degree (G := G) (x := x) (ls := ls) u
   have hb : (ls.map Prod.snd).countP (G.adj u) ≤ ls.length := by
     simpa only [List.length_map] using
-      (List.countP_le_length (G.adj u) (l := ls.map Prod.snd))
+      (List.countP_le_length (p := G.adj u) (l := ls.map Prod.snd))
   have ne : outlets G x ls u ≠ [] := by
     intro e
     rw [e] at hl
@@ -178,7 +182,7 @@ theorem swap_raises {r : Nat} (hm : Maximum G c x ls) (hc : Proper G c) (hk : G.
       rcases hh with he | he
       · exact hne (stem_inj hc hx (mem_free.mp fu).1 (mem_free.mp fv).1 he.symm)
       · exact (mem_free.mp fv).2 (he.symm ▸ (hm.tip_used cp))
-    · exact (mem_free.mp fv).2 (used_mono (List.erase_subset old ls) hh)
+    · exact (mem_free.mp fv).2 (used_mono List.erase_subset hh)
   have bound := two_free_degrees hm' hc hk hx mn (by rw [lt',ht]; exact Nat.le_refl _)
     (by omega) fy' fv' hyv
   have hhi := hother y hy hyu hyv

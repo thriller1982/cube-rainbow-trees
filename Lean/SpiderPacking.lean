@@ -1,4 +1,8 @@
-import SpiderGraph
+module
+
+public import SpiderGraph
+
+@[expose] public section
 
 namespace Spider
 open Finite
@@ -40,7 +44,7 @@ def used (c : V → V → Nat) (x : V) (legs : List (Leg V)) : List Nat :=
 @[simp] theorem used_nil (c : V → V → Nat) (x : V) : used c x [] = [] := rfl
 @[simp] theorem used_cons (c : V → V → Nat) (x : V) (p : Leg V) (ls : List (Leg V)) :
     used c x (p :: ls) = p.colors c x ++ used c x ls :=
-  List.flatMap_cons _ _ _
+  List.flatMap_cons
 
 theorem mem_used {c : V → V → Nat} {x : V} {ls : List (Leg V)} {k : Nat} :
     k ∈ used c x ls ↔ ∃ p ∈ ls, k ∈ p.colors c x :=
@@ -68,7 +72,7 @@ structure Packing (G : Graph V) (c : V → V → Nat) (x : V) (ls : List (Leg V)
 namespace Packing
 
 theorem empty (G : Graph V) (c : V → V → Nat) (x : V) : Packing G c x [] :=
-  ⟨fun p h => False.elim (List.not_mem_nil p h), List.Pairwise.nil⟩
+  ⟨fun _ h => False.elim (List.not_mem_nil h), List.Pairwise.nil⟩
 
 theorem cons {G : Graph V} {c : V → V → Nat} {x : V} {ls : List (Leg V)} {p : Leg V}
     (h : Packing G c x ls) (hp : p.Valid G x) (hd : ∀ q ∈ ls, p.Apart c x q) :
@@ -108,8 +112,8 @@ theorem used_nodup {G : Graph V} {c : V → V → Nat} {x : V} {ls : List (Leg V
     rw [used_cons]
     apply List.pairwise_append.mpr
     refine ⟨?_, ih h.tail, ?_⟩
-    · have hne := Leg.Valid.stem_ne_tip hc hx (h.valid p (List.mem_cons_self _ _))
-      simp [Leg.colors, List.nodup_cons, hne]
+    · have hne := Leg.Valid.stem_ne_tip hc hx (h.valid p List.mem_cons_self)
+      simp [Leg.colors, hne]
     · intro a ha b hb e
       subst b
       obtain ⟨q,hq,hb⟩ := mem_used.mp hb

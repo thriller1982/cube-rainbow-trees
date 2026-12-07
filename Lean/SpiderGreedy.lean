@@ -1,4 +1,8 @@
-import SpiderFinish
+module
+
+public import SpiderFinish
+
+@[expose] public section
 
 namespace Spider
 open Finite
@@ -31,7 +35,7 @@ theorem fresh_tip (hc : Proper G c) (hk : G.commonBound) (hx : x ∈ G.vertices)
     have hh : z ≠ x ∧ ∃ v ∈ rs, G.Adj v z := by
       have hh := (List.mem_filter.mp hz).2
       simpa using hh
-    simp only [f, dif_pos hh.2]
+    simp only [f, dite_eq_left hh.2]
     exact Classical.choose_spec hh.2
   have hsLen : shared.length ≤ rs.length := by
     apply lengthInj (nodupFilter (G.neighbors_nodup u)) f
@@ -86,13 +90,13 @@ theorem greedy_legs (hc : Proper G c) (hk : G.commonBound) (hx : x ∈ G.vertice
     ∃ ls : List (Leg V), Packing G c x ls ∧ ls.map Prod.fst = ss ∧
       ∀ p ∈ ls, c p.1 p.2 ∉ res := by
   induction ss generalizing res with
-  | nil => exact ⟨[],Packing.empty G c x,rfl,fun p he => False.elim (List.not_mem_nil p he)⟩
+  | nil => exact ⟨[],Packing.empty G c x,rfl,fun _ he => False.elim (List.not_mem_nil he)⟩
   | cons u us ih =>
     obtain ⟨hn,hnd'⟩ := List.nodup_cons.mp hnd
-    have hu := hs (List.mem_cons_self _ _)
+    have hu := hs List.mem_cons_self
     have hs' : us ⊆ G.neighbors x := fun v hv => hs (List.mem_cons_of_mem u hv)
-    have hr := hstem u (List.mem_cons_self _ _)
-    have hb := hdeg u (List.mem_cons_self _ _)
+    have hr := hstem u List.mem_cons_self
+    have hb := hdeg u List.mem_cons_self
     have hbound : res.length+us.length < G.degree u := by
       simp only [List.length_cons] at hb
       omega
@@ -190,7 +194,7 @@ theorem many_high (hc : Proper G c) (ht : G.triangleFree) (hk : G.commonBound)
     · have ps : p.1 ∈ ss := he ▸ List.mem_map.mpr ⟨p,hp',rfl⟩
       exact hyS ((stem_inj hc hx hyN (hs ps) hcol).symm ▸ ps)
     · exact hf p hp' (hcol ▸ (List.mem_map.mpr ⟨y,List.mem_append.mpr (Or.inr hy),rfl⟩))
-  have lr : ls.length = r := (List.length_map _ _).symm.trans ((congrArg List.length he).trans hsLen)
+  have lr : ls.length = r := (List.length_map _).symm.trans ((congrArg List.length he).trans hsLen)
   exact ⟨hdLen ▸ lr ▸ hp.embedding hc ht hx hdNd hfree⟩
 
 end Spider

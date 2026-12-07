@@ -1,4 +1,8 @@
-import SpiderCandidates
+module
+
+public import SpiderCandidates
+
+@[expose] public section
 
 namespace Spider
 open Finite
@@ -107,7 +111,7 @@ theorem two_members {A : Type u} {ys : List A} (nd : ys.Nodup) (h : 2 ≤ ys.len
     cases ys with
     | nil => simp at h
     | cons q qs =>
-      exact ⟨p,List.mem_cons_self _ _,q,by simp,
+      exact ⟨p,List.mem_cons_self,q,by simp,
         fun e => (List.nodup_cons.mp nd).1 (by simp [e])⟩
 
 theorem two_colors_no_four {old : Leg V} {a b : Nat}

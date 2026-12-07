@@ -1,4 +1,8 @@
-import SpiderExchange
+module
+
+public import SpiderExchange
+
+@[expose] public section
 
 namespace Spider
 open Finite
@@ -44,7 +48,7 @@ theorem row_nodup (xs : List V) (f : V → List V) (h : xs.Nodup)
   | cons u us ih =>
     rw [List.flatMap_cons]
     apply List.pairwise_append.mpr
-    refine ⟨nodupMapOn (hr u (List.mem_cons_self _ _)) (fun _ _ _ _ e => congrArg Prod.snd e), ?_, ?_⟩
+    refine ⟨nodupMapOn (hr u List.mem_cons_self) (fun _ _ _ _ e => congrArg Prod.snd e), ?_, ?_⟩
     · exact ih (List.nodup_cons.mp h).2 (fun z hz => hr z (List.mem_cons_of_mem _ hz))
     · intro p hp q hq e
       obtain ⟨z,hz,hp'⟩ := List.mem_map.mp hp
@@ -72,7 +76,7 @@ theorem candidates_length [DecidableEq V] :
 
 theorem sumBy_bit (xs : List V) (p : V → Bool) :
     sumBy xs (fun z => bit (p z)) = (xs.filter p).length :=
-  (countP_sumBy p xs).symm.trans (List.countP_eq_length_filter p xs)
+  (countP_sumBy p xs).symm.trans List.countP_eq_length_filter
 
 theorem outlet_degree [DecidableEq V] (u : V) :
     G.degree u ≤ (outlets G x ls u).length + (ls.map Prod.snd).countP (G.adj u) + 1 := by

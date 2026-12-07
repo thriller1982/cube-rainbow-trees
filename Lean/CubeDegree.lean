@@ -1,4 +1,8 @@
-import CubeGraph
+module
+
+public import CubeGraph
+
+@[expose] public section
 
 namespace Spider
 namespace Cube

@@ -1,4 +1,8 @@
-import SpiderTheorem
+module
+
+public import SpiderTheorem
+
+@[expose] public section
 
 namespace Spider
 namespace Controls

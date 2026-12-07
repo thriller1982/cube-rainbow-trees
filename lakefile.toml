@@ -1,0 +1,40 @@
+name = "cube-rainbow-trees"
+version = "1.0.0"
+moreLeanArgs = ["-j1", "--trust=0"]
+defaultTargets = ["RainbowProof", "Challenge", "Solution", "Audit"]
+
+[[lean_lib]]
+name = "RainbowProof"
+srcDir = "Lean"
+roots = [
+  "CubeBits",
+  "CubeColor",
+  "CubeControls",
+  "CubeDegree",
+  "CubeExtremal",
+  "CubeGraph",
+  "SpiderBlocks",
+  "SpiderCandidates",
+  "SpiderControls",
+  "SpiderCritical",
+  "SpiderExchange",
+  "SpiderFinish",
+  "SpiderFinite",
+  "SpiderFour",
+  "SpiderGraph",
+  "SpiderGreedy",
+  "SpiderLocal",
+  "SpiderPacking",
+  "SpiderPayment",
+  "SpiderTheorem",
+]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Audit"
+roots = ["Audit.CubeAuditRun", "Audit.SpiderAuditRun"]

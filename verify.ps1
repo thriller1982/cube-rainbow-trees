@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 thriller1982
-# Run in PowerShell 7 with Lean 4.14.0 on PATH.
+# Run in PowerShell 7 with Lean 4.35.0-rc2 on PATH.
 # Use -Clean to also remove this run's private cache after completion.
 [CmdletBinding()]
 param([switch]$Clean)
@@ -21,8 +21,8 @@ foreach ($m in ($modules+$audits)) {
     $source=Get-Content -LiteralPath $path -Raw
     if ($source -cmatch '\b(sorry|admit|native_decide|unsafe|partial|sorryAx)\b|(?m)^\s*(private\s+|protected\s+)?axiom\b') {throw "Disallowed token in $m"}
     if ($source -cmatch '(?m)^\s*prelude\b') {throw "Unexpected prelude in $m"}
-    foreach ($line in ($source -split '\r?\n' | Where-Object {$_ -cmatch '^\s*import\s'})) {
-        foreach ($dep in (($line.Trim() -replace '^import\s+','') -split '\s+')) {
+    foreach ($line in ($source -split '\r?\n' | Where-Object {$_ -cmatch '^\s*(?:public\s+)?import\s'})) {
+        foreach ($dep in (($line.Trim() -replace '^(?:public\s+)?import\s+','') -split '\s+')) {
             if ($dep -cne 'Init' -and $dep -cnotin $seen) {throw "Unexpected import $dep in $m"}
         }
     }
@@ -50,9 +50,9 @@ Push-Location -LiteralPath $baseCache
 try {
     $env:LEAN_PATH=$baseCache
     $env:LEAN_SRC_PATH=$null
-    $flags=@('--trust=0','-j1','-M256')
+    $flags=@('--trust=0','-j1','-M768')
     $version=& $lean @flags --version
-    if ($LASTEXITCODE -ne 0 -or $version -notmatch 'version 4\.14\.0(?:,|\s)' ) {throw "Expected Lean 4.14.0, got $version"}
+    if ($LASTEXITCODE -ne 0 -or $version -notmatch 'version 4\.35\.0-rc2(?:,|\s)' ) {throw "Expected Lean 4.35.0-rc2, got $version"}
     Write-Output $version
     foreach ($m in $modules) {
         & $lean @flags "--root=$moduleDir" -o (Join-Path $baseCache "$m.olean") (Join-Path $moduleDir "$m.lean")

@@ -1,4 +1,8 @@
-import SpiderPacking
+module
+
+public import SpiderPacking
+
+@[expose] public section
 
 namespace Spider
 open Finite
@@ -74,8 +78,8 @@ theorem remove_add_one [DecidableEq V] {old p : Leg V}
     (h : Packing G c x ls) (hold : old ∈ ls) (hp : Candidate G c x ls p)
     (htip : c p.1 p.2 ∈ old.colors c x) :
     Packing G c x (p :: ls.erase old) :=
-  (h.sublist (List.erase_sublist _ _)).cons hp.valid
-    (fun _ hq => hp.apart (List.erase_subset _ _) hq (h.erase_color_absent hold htip))
+  (h.sublist List.erase_sublist).cons hp.valid
+    (fun _ hq => hp.apart List.erase_subset hq (h.erase_color_absent hold htip))
 
 theorem replace_same_size [DecidableEq V] {old p : Leg V}
     (h : Maximum G c x ls) (hold : old ∈ ls) (hp : Candidate G c x ls p)
@@ -112,7 +116,7 @@ theorem Maximum.no_two_for_one [DecidableEq V] {old p q : Leg V}
     intro other ho
     rcases List.mem_cons.mp ho with ho | ho
     · exact ho.symm ▸ hap
-    · exact hp.apart (List.erase_subset _ _) ho (hm.1.erase_color_absent hold hpc))
+    · exact hp.apart List.erase_subset ho (hm.1.erase_color_absent hold hpc))
   have hl := hm.2 _ hpack
   simp only [List.length_cons, List.length_erase_of_mem hold] at hl
   omega
@@ -123,7 +127,7 @@ theorem length_filter_split {A : Type u} (p : A → Bool) (xs : List A) :
   | nil => rfl
   | cons a xs ih =>
     cases h : p a <;> simp only [List.filter_cons,h,Bool.not_true,Bool.not_false,
-      Bool.false_eq_true, if_false, if_true,List.length_cons] <;> omega
+      Bool.false_eq_true, ite_false, ite_true,List.length_cons] <;> omega
 
 def spent (G : Graph V) (c : V → V → Nat) (x : V) (ls : List (Leg V)) : List V :=
   (G.neighbors x).filter fun u => decide (c x u ∈ used c x ls)

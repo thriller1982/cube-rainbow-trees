@@ -1,4 +1,8 @@
-import SpiderBlocks
+module
+
+public import SpiderBlocks
+
+@[expose] public section
 
 namespace Spider
 open Finite

@@ -1,4 +1,8 @@
-import CubeColor
+module
+
+public import CubeColor
+
+@[expose] public section
 
 namespace Spider
 namespace Cube

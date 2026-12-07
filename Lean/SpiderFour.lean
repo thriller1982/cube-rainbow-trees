@@ -1,4 +1,8 @@
-import SpiderCritical
+module
+
+public import SpiderCritical
+
+@[expose] public section
 
 namespace Spider
 open Finite
@@ -42,7 +46,7 @@ theorem tipChoice_count (hc : Proper G c) (hx : x ∈ G.vertices) {u : V} (hu : 
   let f (z : V) := if h : ∃ y ∈ G.neighbors x, c u z = c x y then Classical.choose h else x
   have spec (z : V) (hz : z ∈ ys) : f z ∈ G.neighbors x ∧ c u z = c x (f z) := by
     have hh := pal (u,z) (inside z hz)
-    simp only [f,dif_pos hh]
+    simp only [f,dite_eq_left hh]
     exact Classical.choose_spec hh
   have hl := lengthInj (List.Nodup.erase x (G.neighbors_nodup u)) f
     (ys := (G.neighbors x).filter (tipChoice G c x u)) (by
@@ -135,7 +139,7 @@ theorem list_four {A : Type u} {ys : List A} (h : ys.length = 4) :
           have hh : ds.length = 0 := by
             simp only [List.length_cons] at h
             omega
-          rw [List.length_eq_zero.mp hh]
+          rw [List.eq_nil_of_length_eq_zero hh]
           exact ⟨a,b,c,d,rfl⟩
 
 theorem four_root (hk : G.commonBound) (hc : Proper G c) (hx : x ∈ G.vertices)
@@ -162,10 +166,10 @@ theorem four_root (hk : G.commonBound) (hc : Proper G c) (hx : x ∈ G.vertices)
   have a2 := counts v hv
   have a3 := counts w hw
   have a4 := counts y hy
-  simp only [sumBy_cons,sumBy_nil,tipChoice_self hc hx hu,bit,if_false,Bool.false_eq_true] at a1
-  simp only [sumBy_cons,sumBy_nil,tipChoice_self hc hx hv,bit,if_false,Bool.false_eq_true] at a2
-  simp only [sumBy_cons,sumBy_nil,tipChoice_self hc hx hw,bit,if_false,Bool.false_eq_true] at a3
-  simp only [sumBy_cons,sumBy_nil,tipChoice_self hc hx hy,bit,if_false,Bool.false_eq_true] at a4
+  simp only [sumBy_cons,sumBy_nil,tipChoice_self hc hx hu,bit,ite_false,Bool.false_eq_true] at a1
+  simp only [sumBy_cons,sumBy_nil,tipChoice_self hc hx hv,bit,ite_false,Bool.false_eq_true] at a2
+  simp only [sumBy_cons,sumBy_nil,tipChoice_self hc hx hw,bit,ite_false,Bool.false_eq_true] at a3
+  simp only [sumBy_cons,sumBy_nil,tipChoice_self hc hx hy,bit,ite_false,Bool.false_eq_true] at a4
   by_cases h1 : 3 ≤ bit (tipChoice G c x u v) + bit (tipChoice G c x v u) +
       bit (tipChoice G c x w y) + bit (tipChoice G c x y w)
   · exact score_pair hk hc hx hu hv hw hy huv huw huy hvw hvy hwy h1

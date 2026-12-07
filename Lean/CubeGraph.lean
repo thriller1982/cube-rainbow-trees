@@ -1,4 +1,8 @@
-import CubeBits
+module
+
+public import CubeBits
+
+@[expose] public section
 
 namespace Spider
 namespace Cube

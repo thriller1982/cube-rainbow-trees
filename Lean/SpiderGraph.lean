@@ -1,4 +1,8 @@
-import SpiderFinite
+module
+
+public import SpiderFinite
+
+@[expose] public section
 
 namespace Spider
 open Finite
@@ -74,7 +78,7 @@ def degree (G : Graph V) (x : V) : Nat := G.vertices.countP (G.adj x)
 
 theorem degree_eq_length (G : Graph V) (x : V) :
     G.degree x = (G.neighbors x).length :=
-  List.countP_eq_length_filter _ _
+  List.countP_eq_length_filter
 
 theorem neighbor_iff {G : Graph V} {x y : V} :
     y ∈ G.neighbors x ↔ y ∈ G.vertices ∧ G.Adj x y :=
@@ -94,7 +98,7 @@ theorem degreeSumOn (G : Graph V) (xs : List V) :
   induction xs with
   | nil => rfl
   | cons x xs ih =>
-    simp only [sumBy_cons, List.countP_cons, G.loopless, Bool.false_eq_true, if_false,
+    simp only [sumBy_cons, List.countP_cons, G.loopless, Bool.false_eq_true, ite_false,
       Nat.add_zero, edgesOn]
     rw [show (fun y : V => xs.countP (G.adj y) + if G.adj y x = true then 1 else 0)
           = (fun y => xs.countP (G.adj y) + bit (G.adj x y)) by
@@ -113,7 +117,7 @@ def delete [DecidableEq V] (G : Graph V) (x : V) : Graph V :=
 
 theorem delete_subset [DecidableEq V] (G : Graph V) (x : V) :
     (G.delete x).vertices ⊆ G.vertices :=
-  List.erase_subset x G.vertices
+  List.erase_subset
 
 theorem delete_length [DecidableEq V] {G : Graph V} {x : V} (hx : x ∈ G.vertices) :
     (G.delete x).vertices.length + 1 = G.vertices.length := by
@@ -133,7 +137,7 @@ theorem edgesOn_erase [DecidableEq V] (G : Graph V) {xs : List V} {x : V}
   | cons y ys ih =>
     by_cases h : y = x
     · subst y
-      simp [edgesOn, List.countP_cons, G.loopless, Nat.add_comm]
+      simp [edgesOn, G.loopless, Nat.add_comm]
     · have h' : ¬ (y == x) = true := by simpa using h
       have hy : x ∈ ys := (List.mem_cons.mp hx).resolve_left (Ne.symm h)
       rw [List.erase_cons_tail h', edgesOn, edgesOn, List.countP_cons]

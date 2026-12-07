@@ -1,4 +1,8 @@
-import SpiderLocal
+module
+
+public import SpiderLocal
+
+@[expose] public section
 
 namespace Spider
 open Finite
@@ -17,10 +21,10 @@ theorem get_injective {A : Type u} {xs : List A} (h : xs.Nodup)
     refine Fin.cases (i := i) ?_ (fun ii => ?_)
     · refine Fin.cases (i := j) (fun _ => rfl) (fun jj e => ?_)
       change a = xs.get jj at e
-      exact False.elim (hn (e.symm ▸ xs.get_mem jj.val jj.isLt))
+      exact False.elim (hn (e.symm ▸ xs.get_mem jj))
     · refine Fin.cases (i := j) (fun e => ?_) (fun jj e => ?_)
       · change xs.get ii = a at e
-        exact False.elim (hn (e ▸ xs.get_mem ii.val ii.isLt))
+        exact False.elim (hn (e ▸ xs.get_mem ii))
       · change xs.get ii = xs.get jj at e
         exact congrArg Fin.succ (ih hd e)
 
@@ -34,9 +38,9 @@ def packMap (x : V) (ls : List (Leg V)) (ds : List V) :
 def Packing.embedding (h : Packing G c x ls) (hc : Proper G c) (ht : G.triangleFree)
     (hx : x ∈ G.vertices) {ds : List V} (hd : ds.Nodup) (hs : ds ⊆ free G c x ls) :
     Embedding G c ls.length ds.length := by
-  have pm (i : Fin ls.length) : ls.get i ∈ ls := ls.get_mem i.val i.isLt
+  have pm (i : Fin ls.length) : ls.get i ∈ ls := ls.get_mem i
   have hp (i : Fin ls.length) := h.valid (ls.get i) (pm i)
-  have dn (i : Fin ds.length) : ds.get i ∈ free G c x ls := hs (ds.get_mem i.val i.isLt)
+  have dn (i : Fin ds.length) : ds.get i ∈ free G c x ls := hs (ds.get_mem i)
   have hv (i : Fin ds.length) := Graph.neighbor_iff.mp (mem_free.mp (dn i)).1
   have fresh (i : Fin ds.length) := (mem_free.mp (dn i)).2
   have noleaf (i : Fin ls.length) : ¬ G.Adj x (ls.get i).2 :=

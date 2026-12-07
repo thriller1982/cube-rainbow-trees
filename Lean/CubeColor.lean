@@ -1,4 +1,8 @@
-import CubeDegree
+module
+
+public import CubeDegree
+
+@[expose] public section
 
 namespace Spider
 namespace Cube
@@ -20,9 +24,9 @@ theorem firstDiff_flip {n : Nat} (x : Word n) (i : Fin n) (fallback : Nat)
   | cons j js ih =>
     by_cases e : j = i
     · subst j
-      exact if_neg (Ne.symm (flip_diff i x))
+      exact ite_eq_right (Ne.symm (flip_diff i x))
     · have eq : x j = flip i x j := (flip_other e x).symm
-      rw [firstDiff, if_pos eq]
+      rw [firstDiff, ite_eq_left eq]
       exact ih ((List.mem_cons.mp h).resolve_left (Ne.symm e))
 
 theorem coordinateColor_of_flip {n : Nat} {x y : Word n} {i : Fin n}

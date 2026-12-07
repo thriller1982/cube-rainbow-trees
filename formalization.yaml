@@ -1,0 +1,99 @@
+version: "v0.4"
+project:
+  name: Rainbow subdivided stars at a sharp average-degree threshold
+  description: >-
+    A properly edge-colored finite simple graph containing neither a triangle
+    nor an ordinary K₂,₃ contains a rainbow copy of the rooted spider with r
+    two-edge legs and a one-edge legs whenever r ≥ 1 and its average degree
+    exceeds 2r+a−1. For arbitrary subgraphs of the n-cube and arbitrary proper
+    edge colorings, the relative rainbow extremal number for this tree is
+    min(n,2r+a−1)·2^(n−1) for n ≥ 1, and zero for n = 0. The positive-dimensional
+    bound is attained by keeping coordinate matchings.
+  authors:
+    - name: thriller1982
+      github: thriller1982
+      orcid: "0009-0005-9968-512X"
+  license: MIT
+  responsible_maintainers: [thriller1982]
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05C35", "05C15", "05C05"]
+sources:
+  - title: Rainbow subdivided stars at a sharp average-degree threshold
+    authors: [thriller1982]
+    id: "10.5281/zenodo.24921130"
+    location: "https://doi.org/10.5281/zenodo.24921130"
+    type: paper
+    relationship: formalizes
+    note: The source is the version 1.0.0 manuscript released with the original Lean development.
+  - title: Rainbow Erdős–Sós Conjectures
+    id: "arXiv:2502.00135v1"
+    type: paper
+    relationship: background
+    note: >-
+      Conjecture 2 poses the all-trees question. Proposition 1(2) gives the
+      matching construction. Theorems 2 and 6 already cover specific cases.
+  - title: Rainbow trees in hypercubes
+    id: "arXiv:2508.14186v1"
+    type: paper
+    relationship: background
+    note: The general result for cube subgraphs in Theorem 1.2 assumes minimum degree.
+  - title: A note on the rainbow Turán number of brooms with length 2 handles
+    id: "arXiv:2512.15978v1"
+    type: paper
+    relationship: background
+    note: The handle extension argument in Section 2 yields the one-two-edge-leg case.
+related_formalizations:
+  - id: "https://github.com/thriller1982/cube-rainbow-trees/tree/1c276492765778be07e3815a4584c6d69a4a52f9"
+    relationship: builds-on
+    note: The Lean 4.14.0 release of this same development. The port retains its three principal statements.
+status:
+  scope: >-
+    All three principal statements are proved, including the strict average-degree
+    bound with both forbidden ordinary subgraphs, the exact cube bound and
+    attainment in positive dimensions, and the zero-dimensional case. The tree
+    family has legs of lengths one and two, with at least one of length two.
+    The general all-trees conjecture is outside the scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: OpenAI Codex and ChatGPT
+      tool_setup: >-
+        The release discloses assistance in mathematical proof development, Lean
+        formalization, literature checking, and drafting and cross-checking the
+        English and Chinese manuscripts. It does not record model versions.
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: Lean port, Challenge extraction, metadata preparation, and verification.
+  notes: Exact model versions for the original release are unavailable in its public records.
+fidelity:
+  divergences: >-
+    The original finite list model and all three theorem types are retained.
+    The matching lower bound and overlapping known cases are credited to prior
+    work. The bounded literature search and its coverage limits are documented
+    in LITERATURE-AUDIT.md.
+review:
+  status: self-assessed
+  notes: >-
+    The release records internal statement and literature audits. The public
+    materials do not document an independent human referee report.
+alignment:
+  namespace: Spider
+  statements:
+    - source: Manuscript Theorem 1
+      lean: Spider.rainbow_subdivided_star
+      module: Solution
+      status: proved
+    - source: Manuscript Theorem 2, positive dimensions
+      lean: Spider.Cube.exact_extremal
+      module: Solution
+      status: proved
+    - source: Manuscript Theorem 2, zero dimension
+      lean: Spider.Cube.exact_zero
+      module: Solution
+      status: proved
